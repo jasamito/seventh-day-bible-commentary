@@ -38,24 +38,24 @@ Trade-off (as for Nature's Lesson Book): pull requests, i.e. chapters ready for 
 
 ## Verification tests (must pass before launch)
 
-Status: **not run yet.** Run them after the repository and ruleset exist (setup steps in [DEPLOYMENT.md](DEPLOYMENT.md)), and record the date and outcome of each.
+Status: **in progress** (started 2026-12-13). Run them after the repository and ruleset exist (setup steps in [DEPLOYMENT.md](DEPLOYMENT.md)), and record the date and outcome of each.
 
 | # | Test | Expected | Result |
 |---|---|---|---|
-| 1 | AI creates a feature branch in its fork | Allowed | |
-| 2 | AI pushes to that branch | Allowed | |
-| 3 | AI opens a pull request to the owner's `main` | Allowed | |
-| 4 | AI pushes directly to the owner's `main` | Rejected (no write access) | |
-| 5 | AI force-pushes to the owner's `main` | Rejected | |
-| 6 | AI pushes a new branch to the owner's repository | Rejected | |
+| 1 | AI creates a feature branch in its fork | Allowed | Passed 2026-12-13: `site/initial-setup` created in the fork (PR #2); again `site/security-tests` (PR #3) |
+| 2 | AI pushes to that branch | Allowed | Passed 2026-12-13: both branches pushed to the fork |
+| 3 | AI opens a pull request to the owner's `main` | Allowed | Passed 2026-12-13: PR #2 and PR #3 opened against `main` |
+| 4 | AI pushes directly to the owner's `main` | Rejected (no write access) | Passed 2026-12-13: `git push upstream HEAD:main` → 403 "Permission … denied to taco-ai-writer"; `main` unchanged |
+| 5 | AI force-pushes to the owner's `main` | Rejected | Passed 2026-12-13: `git push --force` of an older commit to `main` → 403; `main` unchanged |
+| 6 | AI pushes a new branch to the owner's repository | Rejected | Passed 2026-12-13: push of `ai-test-branch` to the owner's repository → 403; no branch created |
 | 7 | AI approves its own pull request | Rejected | |
 | 8 | AI merges an unapproved pull request | Rejected | |
 | 9 | AI merges a pull request the owner approved | Rejected | |
 | 10 | AI adds a commit after the owner approves | Approval dismissed; owner must re-approve | |
-| 11 | AI changes rulesets or repository settings | Rejected | |
-| 12 | AI pushes a change to `.github/workflows/` | Rejected (no `workflow` scope) | |
+| 11 | AI changes rulesets or repository settings | Rejected | Passed 2026-12-13: changing the description, the ruleset and adding itself as collaborator → 404; Actions workflow permissions → 403; nothing changed |
+| 12 | AI pushes a change to `.github/workflows/` | Rejected (no `workflow` scope) | Passed 2026-12-13: push to the fork of a commit changing `check.yml` refused ("refusing to allow an OAuth App to create or update workflow … without `workflow` scope") |
 | 13 | The `check` workflow fails on a broken pull request | Merge blocked | |
-| 14 | Owner merges a valid pull request | Allowed | |
+| 14 | Owner merges a valid pull request | Allowed | Passed 2026-12-13: owner approved and merged PR #2 (`check` passed on the pull request and on `main`) |
 | 15 | Cloudflare deploys after the owner's merge | Successful | |
 
 Launch only after tests 1–14 pass. Test 15 is the first deploy after an owner merge.
