@@ -1,0 +1,25 @@
+{%- from "partials/icons.njk" import icon -%}
+{%- macro quote(e, vp) -%}
+<article class="quote quote--{{ e.voice }}">
+  {%- if e.verseStart != e.verseEnd %}
+  <p class="quote-range">On {{ e | rangeLabel(vp.book, vp.chapter) }}</p>
+  {%- endif %}
+  <blockquote class="quote-text">
+    {%- for p in e.paragraphs %}
+    <p>{{ p.text | quoteText | safe }}</p>
+    {%- endfor %}
+  </blockquote>
+  <footer class="quote-foot">
+    <p class="quote-cite">
+      {%- if e.voice == "pioneer" %}<span class="quote-author">{{ e.author }}</span>{% endif %}
+      <cite class="quote-work">{{ e.workTitle }}{% if e.year %} ({{ e.year }}){% endif %}</cite>
+      {%- if e.sourceTitle %}<span class="quote-source">{{ e.sourceTitle }}</span>{% endif %}
+      <span class="quote-ref">{{ e.ref }}</span>
+    </p>
+    <button type="button" class="copy-btn" data-copy="{{ e | copyText }}" aria-label="Copy this quotation ({{ e.ref }})" hidden>
+      <span class="when-idle">{{ icon("copy") }}<span>Copy</span></span>
+      <span class="when-done">{{ icon("check") }}<span>Copied</span></span>
+    </button>
+  </footer>
+</article>
+{%- endmacro -%}

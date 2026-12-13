@@ -1,0 +1,14 @@
+{#- "Go to a verse" box. Without JavaScript it falls back to the search page. -#}
+{%- from "partials/icons.njk" import icon -%}
+{%- macro goto(id, large=false) -%}
+<form class="goto{% if large %} goto--large{% endif %}" action="/search/" method="get" role="search" data-goto>
+  <label class="visually-hidden" for="{{ id }}">Go to a verse, or search</label>
+  <div class="goto-field">
+    {{ icon("search", "goto-icon") }}
+    <input id="{{ id }}" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"
+      placeholder="Type a verse, e.g. John 3:16" aria-describedby="{{ id }}-hint" aria-controls="{{ id }}-list" aria-autocomplete="list">
+  </div>
+  <p id="{{ id }}-hint" class="goto-hint">A reference like <em>Gen 1:26</em>, a book name, or words to search for.</p>
+  <ul id="{{ id }}-list" class="goto-list" role="listbox" aria-label="Suggestions" hidden></ul>
+</form>
+{%- endmacro -%}

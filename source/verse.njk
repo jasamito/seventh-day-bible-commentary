@@ -1,0 +1,57 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: bible.versePages
+  size: 1
+  alias: vp
+permalink: "{{ vp.url }}"
+eleventyComputed:
+  title: "{{ vp.book }} {{ vp.chapter }}:{{ vp.verse }}"
+  description: "{{ vp.text | kjvPlain }} — {{ vp.egw.length }} quotation{% if vp.egw.length != 1 %}s{% endif %} from Ellen G. White and {{ vp.pioneer.length }} from the Adventist pioneers on {{ vp.book }} {{ vp.chapter }}:{{ vp.verse }}."
+  noindex: "{{ vp.isDraft }}"
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- from "partials/quote.njk" import quote -%}
+<div class="container-text verse-page"{% if vp.isDraft %} data-unpublished-page{% endif %}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/{{ vp.bookSlug }}/">{{ vp.book }}</a> <span aria-hidden="true">›</span> <a href="{{ vp.chapterUrl }}#v{{ vp.verse }}">Chapter {{ vp.chapter }}</a></nav>
+
+  <div data-pagefind-body>
+  <header class="verse-head">
+    <div class="verse-head-row">
+      <h1 data-pagefind-meta="title">{{ vp.book }} {{ vp.chapter }}:{{ vp.verse }}</h1>
+      {%- if vp.isDraft %}<span class="tag tag--draft" data-unpublished>Draft</span>{% endif %}
+      <nav class="verse-step" aria-label="Verses" data-pagefind-ignore>
+        {%- if vp.prev %}<a class="icon-btn icon-btn--outline" href="{{ vp.prev }}" rel="prev" aria-label="Previous verse">{{ icon("left") }}</a>{% else %}<span class="icon-btn icon-btn--outline is-disabled" aria-hidden="true">{{ icon("left") }}</span>{% endif %}
+        {%- if vp.next %}<a class="icon-btn icon-btn--outline" href="{{ vp.next }}" rel="next" aria-label="Next verse">{{ icon("right") }}</a>{% else %}<span class="icon-btn icon-btn--outline is-disabled" aria-hidden="true">{{ icon("right") }}</span>{% endif %}
+      </nav>
+    </div>
+    <p class="scripture">{{ vp.text | kjv | safe }}</p>
+  </header>
+
+  <div class="tabs voice-tabs" data-tabs="voice">
+    <div class="tablist tablist--voice" role="tablist" aria-label="Who is quoted" hidden data-pagefind-ignore>
+      <button type="button" role="tab" id="tab-egw" aria-controls="panel-egw" data-tab="egw" class="tab--egw">Ellen G. White <span class="tab-count">{{ vp.egw.length }}</span></button>
+      <button type="button" role="tab" id="tab-pioneer" aria-controls="panel-pioneer" data-tab="pioneer" class="tab--pioneer">Pioneers <span class="tab-count">{{ vp.pioneer.length }}</span></button>
+    </div>
+
+    <section class="tabpanel" id="panel-egw" role="tabpanel" aria-labelledby="tab-egw" data-panel="egw">
+      <h2 class="panel-heading panel-heading--egw">Ellen G. White</h2>
+      {%- for e in vp.egw %}{{ quote(e, vp) }}{% else %}
+      <p class="notice">No quotations from Ellen G. White on this verse yet.</p>
+      {%- endfor %}
+    </section>
+
+    <section class="tabpanel" id="panel-pioneer" role="tabpanel" aria-labelledby="tab-pioneer" data-panel="pioneer">
+      <h2 class="panel-heading panel-heading--pioneer">Adventist pioneers</h2>
+      {%- for e in vp.pioneer %}{{ quote(e, vp) }}{% else %}
+      <p class="notice">No quotations from the pioneers on this verse yet.</p>
+      {%- endfor %}
+    </section>
+  </div>
+  </div>
+
+  <nav class="pager" aria-label="Verses">
+    {%- if vp.prev %}<a class="pager-link pager-prev" href="{{ vp.prev }}" rel="prev">{{ icon("left") }}<span>Verse {{ vp.verse - 1 }}</span></a>{% else %}<span></span>{% endif %}
+    {%- if vp.next %}<a class="pager-link pager-next" href="{{ vp.next }}" rel="next"><span>Verse {{ vp.verse + 1 }}</span>{{ icon("right") }}</a>{% else %}<a class="pager-link pager-next" href="{{ vp.chapterUrl }}"><span>Back to chapter {{ vp.chapter }}</span>{{ icon("right") }}</a>{% endif %}
+  </nav>
+</div>

@@ -1,0 +1,16 @@
+{#- All 66 books: Old Testament, then New Testament, in Bible order. No tabs, so no book is ever hidden. -#}
+{%- macro bookLists(books, headingLevel=2) -%}
+{%- for t in [["OT", "Old Testament"], ["NT", "New Testament"]] %}
+<section class="testament" aria-label="{{ t[1] }}">
+  <h{{ headingLevel }} class="testament-title">{{ t[1] }}</h{{ headingLevel }}>
+  <ul class="book-grid">
+    {%- for b in books %}{% if b.testament == t[0] %}
+    <li><a class="book-link{% if b.commentaryChapters.length %} has-commentary{% endif %}" href="/{{ b.slug }}/">
+      <span class="book-name">{{ b.name }}</span>
+      {%- if b.commentaryChapters.length %}<span class="dot" aria-hidden="true"></span><span class="visually-hidden"> (has commentary)</span>{% endif %}
+    </a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+</section>
+{%- endfor %}
+{%- endmacro -%}

@@ -1,0 +1,35 @@
+# Build output and dependencies
+node_modules/
+site/
+.dev-site/
+.cache/
+
+# Local-preview copy of ../private/drafts (generated, never committed)
+data/_drafts/
+
+# Never commit the library database or bulk exports of EGW / pioneer text
+*.db
+*.sqlite
+
+# Secrets: never commit
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+*secret*.json
+*token*.json
+
+# Local tooling noise
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+
+# Drafts and research live OUTSIDE this repository, in ../private/.
+# These patterns are a second line of defence in case one is copied in.
+drafts/
+research/
+private/

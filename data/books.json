@@ -1,0 +1,1021 @@
+[
+  {
+    "num": 1,
+    "name": "Genesis",
+    "slug": "genesis",
+    "short": "Gen",
+    "aliases": [
+      "genesis",
+      "genesis",
+      "gen",
+      "ge",
+      "gn"
+    ],
+    "testament": "OT",
+    "chapters": 50,
+    "verses": 1533
+  },
+  {
+    "num": 2,
+    "name": "Exodus",
+    "slug": "exodus",
+    "short": "Exod",
+    "aliases": [
+      "exodus",
+      "exodus",
+      "exod",
+      "ex",
+      "exo"
+    ],
+    "testament": "OT",
+    "chapters": 40,
+    "verses": 1213
+  },
+  {
+    "num": 3,
+    "name": "Leviticus",
+    "slug": "leviticus",
+    "short": "Lev",
+    "aliases": [
+      "leviticus",
+      "leviticus",
+      "lev",
+      "le",
+      "lv"
+    ],
+    "testament": "OT",
+    "chapters": 27,
+    "verses": 859
+  },
+  {
+    "num": 4,
+    "name": "Numbers",
+    "slug": "numbers",
+    "short": "Num",
+    "aliases": [
+      "numbers",
+      "numbers",
+      "num",
+      "nu",
+      "nm"
+    ],
+    "testament": "OT",
+    "chapters": 36,
+    "verses": 1288
+  },
+  {
+    "num": 5,
+    "name": "Deuteronomy",
+    "slug": "deuteronomy",
+    "short": "Deut",
+    "aliases": [
+      "deuteronomy",
+      "deuteronomy",
+      "deut",
+      "dt",
+      "deu"
+    ],
+    "testament": "OT",
+    "chapters": 34,
+    "verses": 959
+  },
+  {
+    "num": 6,
+    "name": "Joshua",
+    "slug": "joshua",
+    "short": "Josh",
+    "aliases": [
+      "joshua",
+      "joshua",
+      "josh",
+      "jos"
+    ],
+    "testament": "OT",
+    "chapters": 24,
+    "verses": 658
+  },
+  {
+    "num": 7,
+    "name": "Judges",
+    "slug": "judges",
+    "short": "Judg",
+    "aliases": [
+      "judges",
+      "judges",
+      "judg",
+      "jdg"
+    ],
+    "testament": "OT",
+    "chapters": 21,
+    "verses": 618
+  },
+  {
+    "num": 8,
+    "name": "Ruth",
+    "slug": "ruth",
+    "short": "Ruth",
+    "aliases": [
+      "ruth",
+      "ruth",
+      "ruth",
+      "ru"
+    ],
+    "testament": "OT",
+    "chapters": 4,
+    "verses": 85
+  },
+  {
+    "num": 9,
+    "name": "1 Samuel",
+    "slug": "1-samuel",
+    "short": "1 Sam",
+    "aliases": [
+      "1 samuel",
+      "1-samuel",
+      "1 sam",
+      "1sam",
+      "1 sa"
+    ],
+    "testament": "OT",
+    "chapters": 31,
+    "verses": 810
+  },
+  {
+    "num": 10,
+    "name": "2 Samuel",
+    "slug": "2-samuel",
+    "short": "2 Sam",
+    "aliases": [
+      "2 samuel",
+      "2-samuel",
+      "2 sam",
+      "2sam",
+      "2 sa"
+    ],
+    "testament": "OT",
+    "chapters": 24,
+    "verses": 695
+  },
+  {
+    "num": 11,
+    "name": "1 Kings",
+    "slug": "1-kings",
+    "short": "1 Kgs",
+    "aliases": [
+      "1 kings",
+      "1-kings",
+      "1 kgs",
+      "1kgs",
+      "1 ki"
+    ],
+    "testament": "OT",
+    "chapters": 22,
+    "verses": 816
+  },
+  {
+    "num": 12,
+    "name": "2 Kings",
+    "slug": "2-kings",
+    "short": "2 Kgs",
+    "aliases": [
+      "2 kings",
+      "2-kings",
+      "2 kgs",
+      "2kgs",
+      "2 ki"
+    ],
+    "testament": "OT",
+    "chapters": 25,
+    "verses": 719
+  },
+  {
+    "num": 13,
+    "name": "1 Chronicles",
+    "slug": "1-chronicles",
+    "short": "1 Chron",
+    "aliases": [
+      "1 chronicles",
+      "1-chronicles",
+      "1 chron",
+      "1chr",
+      "1 ch"
+    ],
+    "testament": "OT",
+    "chapters": 29,
+    "verses": 942
+  },
+  {
+    "num": 14,
+    "name": "2 Chronicles",
+    "slug": "2-chronicles",
+    "short": "2 Chron",
+    "aliases": [
+      "2 chronicles",
+      "2-chronicles",
+      "2 chron",
+      "2chr",
+      "2 ch"
+    ],
+    "testament": "OT",
+    "chapters": 36,
+    "verses": 822
+  },
+  {
+    "num": 15,
+    "name": "Ezra",
+    "slug": "ezra",
+    "short": "Ezra",
+    "aliases": [
+      "ezra",
+      "ezra",
+      "ezra",
+      "ezr"
+    ],
+    "testament": "OT",
+    "chapters": 10,
+    "verses": 280
+  },
+  {
+    "num": 16,
+    "name": "Nehemiah",
+    "slug": "nehemiah",
+    "short": "Neh",
+    "aliases": [
+      "nehemiah",
+      "nehemiah",
+      "neh",
+      "ne"
+    ],
+    "testament": "OT",
+    "chapters": 13,
+    "verses": 406
+  },
+  {
+    "num": 17,
+    "name": "Esther",
+    "slug": "esther",
+    "short": "Esth",
+    "aliases": [
+      "esther",
+      "esther",
+      "esth",
+      "est"
+    ],
+    "testament": "OT",
+    "chapters": 10,
+    "verses": 167
+  },
+  {
+    "num": 18,
+    "name": "Job",
+    "slug": "job",
+    "short": "Job",
+    "aliases": [
+      "job",
+      "job",
+      "job",
+      "jb"
+    ],
+    "testament": "OT",
+    "chapters": 42,
+    "verses": 1070
+  },
+  {
+    "num": 19,
+    "name": "Psalms",
+    "slug": "psalms",
+    "short": "Ps",
+    "aliases": [
+      "psalms",
+      "psalms",
+      "ps",
+      "psa",
+      "psalm"
+    ],
+    "testament": "OT",
+    "chapters": 150,
+    "verses": 2461
+  },
+  {
+    "num": 20,
+    "name": "Proverbs",
+    "slug": "proverbs",
+    "short": "Prov",
+    "aliases": [
+      "proverbs",
+      "proverbs",
+      "prov",
+      "pr",
+      "pro"
+    ],
+    "testament": "OT",
+    "chapters": 31,
+    "verses": 915
+  },
+  {
+    "num": 21,
+    "name": "Ecclesiastes",
+    "slug": "ecclesiastes",
+    "short": "Eccl",
+    "aliases": [
+      "ecclesiastes",
+      "ecclesiastes",
+      "eccl",
+      "ecc",
+      "eccles"
+    ],
+    "testament": "OT",
+    "chapters": 12,
+    "verses": 222
+  },
+  {
+    "num": 22,
+    "name": "Song of Solomon",
+    "slug": "song-of-solomon",
+    "short": "Song",
+    "aliases": [
+      "song of solomon",
+      "song-of-solomon",
+      "song",
+      "cant",
+      "sos"
+    ],
+    "testament": "OT",
+    "chapters": 8,
+    "verses": 117
+  },
+  {
+    "num": 23,
+    "name": "Isaiah",
+    "slug": "isaiah",
+    "short": "Isa",
+    "aliases": [
+      "isaiah",
+      "isaiah",
+      "isa",
+      "is"
+    ],
+    "testament": "OT",
+    "chapters": 66,
+    "verses": 1292
+  },
+  {
+    "num": 24,
+    "name": "Jeremiah",
+    "slug": "jeremiah",
+    "short": "Jer",
+    "aliases": [
+      "jeremiah",
+      "jeremiah",
+      "jer",
+      "je"
+    ],
+    "testament": "OT",
+    "chapters": 52,
+    "verses": 1364
+  },
+  {
+    "num": 25,
+    "name": "Lamentations",
+    "slug": "lamentations",
+    "short": "Lam",
+    "aliases": [
+      "lamentations",
+      "lamentations",
+      "lam",
+      "la"
+    ],
+    "testament": "OT",
+    "chapters": 5,
+    "verses": 154
+  },
+  {
+    "num": 26,
+    "name": "Ezekiel",
+    "slug": "ezekiel",
+    "short": "Ezek",
+    "aliases": [
+      "ezekiel",
+      "ezekiel",
+      "ezek",
+      "eze"
+    ],
+    "testament": "OT",
+    "chapters": 48,
+    "verses": 1273
+  },
+  {
+    "num": 27,
+    "name": "Daniel",
+    "slug": "daniel",
+    "short": "Dan",
+    "aliases": [
+      "daniel",
+      "daniel",
+      "dan",
+      "dn"
+    ],
+    "testament": "OT",
+    "chapters": 12,
+    "verses": 357
+  },
+  {
+    "num": 28,
+    "name": "Hosea",
+    "slug": "hosea",
+    "short": "Hos",
+    "aliases": [
+      "hosea",
+      "hosea",
+      "hos",
+      "ho"
+    ],
+    "testament": "OT",
+    "chapters": 14,
+    "verses": 197
+  },
+  {
+    "num": 29,
+    "name": "Joel",
+    "slug": "joel",
+    "short": "Joel",
+    "aliases": [
+      "joel",
+      "joel",
+      "joel",
+      "jl"
+    ],
+    "testament": "OT",
+    "chapters": 3,
+    "verses": 73
+  },
+  {
+    "num": 30,
+    "name": "Amos",
+    "slug": "amos",
+    "short": "Amos",
+    "aliases": [
+      "amos",
+      "amos",
+      "amos",
+      "am"
+    ],
+    "testament": "OT",
+    "chapters": 9,
+    "verses": 146
+  },
+  {
+    "num": 31,
+    "name": "Obadiah",
+    "slug": "obadiah",
+    "short": "Obad",
+    "aliases": [
+      "obadiah",
+      "obadiah",
+      "obad",
+      "ob"
+    ],
+    "testament": "OT",
+    "chapters": 1,
+    "verses": 21
+  },
+  {
+    "num": 32,
+    "name": "Jonah",
+    "slug": "jonah",
+    "short": "Jonah",
+    "aliases": [
+      "jonah",
+      "jonah",
+      "jonah",
+      "jon"
+    ],
+    "testament": "OT",
+    "chapters": 4,
+    "verses": 48
+  },
+  {
+    "num": 33,
+    "name": "Micah",
+    "slug": "micah",
+    "short": "Mic",
+    "aliases": [
+      "micah",
+      "micah",
+      "mic",
+      "mi"
+    ],
+    "testament": "OT",
+    "chapters": 7,
+    "verses": 105
+  },
+  {
+    "num": 34,
+    "name": "Nahum",
+    "slug": "nahum",
+    "short": "Nah",
+    "aliases": [
+      "nahum",
+      "nahum",
+      "nah",
+      "na"
+    ],
+    "testament": "OT",
+    "chapters": 3,
+    "verses": 47
+  },
+  {
+    "num": 35,
+    "name": "Habakkuk",
+    "slug": "habakkuk",
+    "short": "Hab",
+    "aliases": [
+      "habakkuk",
+      "habakkuk",
+      "hab",
+      "hb"
+    ],
+    "testament": "OT",
+    "chapters": 3,
+    "verses": 56
+  },
+  {
+    "num": 36,
+    "name": "Zephaniah",
+    "slug": "zephaniah",
+    "short": "Zeph",
+    "aliases": [
+      "zephaniah",
+      "zephaniah",
+      "zeph",
+      "zep"
+    ],
+    "testament": "OT",
+    "chapters": 3,
+    "verses": 53
+  },
+  {
+    "num": 37,
+    "name": "Haggai",
+    "slug": "haggai",
+    "short": "Hag",
+    "aliases": [
+      "haggai",
+      "haggai",
+      "hag",
+      "hg"
+    ],
+    "testament": "OT",
+    "chapters": 2,
+    "verses": 38
+  },
+  {
+    "num": 38,
+    "name": "Zechariah",
+    "slug": "zechariah",
+    "short": "Zech",
+    "aliases": [
+      "zechariah",
+      "zechariah",
+      "zech",
+      "zec"
+    ],
+    "testament": "OT",
+    "chapters": 14,
+    "verses": 211
+  },
+  {
+    "num": 39,
+    "name": "Malachi",
+    "slug": "malachi",
+    "short": "Mal",
+    "aliases": [
+      "malachi",
+      "malachi",
+      "mal",
+      "ml"
+    ],
+    "testament": "OT",
+    "chapters": 4,
+    "verses": 55
+  },
+  {
+    "num": 40,
+    "name": "Matthew",
+    "slug": "matthew",
+    "short": "Matt",
+    "aliases": [
+      "matthew",
+      "matthew",
+      "matt",
+      "mt",
+      "mat"
+    ],
+    "testament": "NT",
+    "chapters": 28,
+    "verses": 1071
+  },
+  {
+    "num": 41,
+    "name": "Mark",
+    "slug": "mark",
+    "short": "Mark",
+    "aliases": [
+      "mark",
+      "mark",
+      "mark",
+      "mk",
+      "mr"
+    ],
+    "testament": "NT",
+    "chapters": 16,
+    "verses": 678
+  },
+  {
+    "num": 42,
+    "name": "Luke",
+    "slug": "luke",
+    "short": "Luke",
+    "aliases": [
+      "luke",
+      "luke",
+      "luke",
+      "lk",
+      "lu"
+    ],
+    "testament": "NT",
+    "chapters": 24,
+    "verses": 1151
+  },
+  {
+    "num": 43,
+    "name": "John",
+    "slug": "john",
+    "short": "John",
+    "aliases": [
+      "john",
+      "john",
+      "john",
+      "jn",
+      "joh"
+    ],
+    "testament": "NT",
+    "chapters": 21,
+    "verses": 879
+  },
+  {
+    "num": 44,
+    "name": "Acts",
+    "slug": "acts",
+    "short": "Acts",
+    "aliases": [
+      "acts",
+      "acts",
+      "acts",
+      "ac"
+    ],
+    "testament": "NT",
+    "chapters": 28,
+    "verses": 1007
+  },
+  {
+    "num": 45,
+    "name": "Romans",
+    "slug": "romans",
+    "short": "Rom",
+    "aliases": [
+      "romans",
+      "romans",
+      "rom",
+      "ro",
+      "rm"
+    ],
+    "testament": "NT",
+    "chapters": 16,
+    "verses": 433
+  },
+  {
+    "num": 46,
+    "name": "1 Corinthians",
+    "slug": "1-corinthians",
+    "short": "1 Cor",
+    "aliases": [
+      "1 corinthians",
+      "1-corinthians",
+      "1 cor",
+      "1cor",
+      "1 co"
+    ],
+    "testament": "NT",
+    "chapters": 16,
+    "verses": 437
+  },
+  {
+    "num": 47,
+    "name": "2 Corinthians",
+    "slug": "2-corinthians",
+    "short": "2 Cor",
+    "aliases": [
+      "2 corinthians",
+      "2-corinthians",
+      "2 cor",
+      "2cor",
+      "2 co"
+    ],
+    "testament": "NT",
+    "chapters": 13,
+    "verses": 257
+  },
+  {
+    "num": 48,
+    "name": "Galatians",
+    "slug": "galatians",
+    "short": "Gal",
+    "aliases": [
+      "galatians",
+      "galatians",
+      "gal",
+      "ga"
+    ],
+    "testament": "NT",
+    "chapters": 6,
+    "verses": 149
+  },
+  {
+    "num": 49,
+    "name": "Ephesians",
+    "slug": "ephesians",
+    "short": "Eph",
+    "aliases": [
+      "ephesians",
+      "ephesians",
+      "eph",
+      "ephes"
+    ],
+    "testament": "NT",
+    "chapters": 6,
+    "verses": 155
+  },
+  {
+    "num": 50,
+    "name": "Philippians",
+    "slug": "philippians",
+    "short": "Phil",
+    "aliases": [
+      "philippians",
+      "philippians",
+      "phil",
+      "php"
+    ],
+    "testament": "NT",
+    "chapters": 4,
+    "verses": 104
+  },
+  {
+    "num": 51,
+    "name": "Colossians",
+    "slug": "colossians",
+    "short": "Col",
+    "aliases": [
+      "colossians",
+      "colossians",
+      "col"
+    ],
+    "testament": "NT",
+    "chapters": 4,
+    "verses": 95
+  },
+  {
+    "num": 52,
+    "name": "1 Thessalonians",
+    "slug": "1-thessalonians",
+    "short": "1 Thess",
+    "aliases": [
+      "1 thessalonians",
+      "1-thessalonians",
+      "1 thess",
+      "1thess",
+      "1 th"
+    ],
+    "testament": "NT",
+    "chapters": 5,
+    "verses": 89
+  },
+  {
+    "num": 53,
+    "name": "2 Thessalonians",
+    "slug": "2-thessalonians",
+    "short": "2 Thess",
+    "aliases": [
+      "2 thessalonians",
+      "2-thessalonians",
+      "2 thess",
+      "2thess",
+      "2 th"
+    ],
+    "testament": "NT",
+    "chapters": 3,
+    "verses": 47
+  },
+  {
+    "num": 54,
+    "name": "1 Timothy",
+    "slug": "1-timothy",
+    "short": "1 Tim",
+    "aliases": [
+      "1 timothy",
+      "1-timothy",
+      "1 tim",
+      "1tim",
+      "1 ti"
+    ],
+    "testament": "NT",
+    "chapters": 6,
+    "verses": 113
+  },
+  {
+    "num": 55,
+    "name": "2 Timothy",
+    "slug": "2-timothy",
+    "short": "2 Tim",
+    "aliases": [
+      "2 timothy",
+      "2-timothy",
+      "2 tim",
+      "2tim",
+      "2 ti"
+    ],
+    "testament": "NT",
+    "chapters": 4,
+    "verses": 83
+  },
+  {
+    "num": 56,
+    "name": "Titus",
+    "slug": "titus",
+    "short": "Titus",
+    "aliases": [
+      "titus",
+      "titus",
+      "titus",
+      "tit"
+    ],
+    "testament": "NT",
+    "chapters": 3,
+    "verses": 46
+  },
+  {
+    "num": 57,
+    "name": "Philemon",
+    "slug": "philemon",
+    "short": "Philem",
+    "aliases": [
+      "philemon",
+      "philemon",
+      "philem",
+      "phm"
+    ],
+    "testament": "NT",
+    "chapters": 1,
+    "verses": 25
+  },
+  {
+    "num": 58,
+    "name": "Hebrews",
+    "slug": "hebrews",
+    "short": "Heb",
+    "aliases": [
+      "hebrews",
+      "hebrews",
+      "heb"
+    ],
+    "testament": "NT",
+    "chapters": 13,
+    "verses": 303
+  },
+  {
+    "num": 59,
+    "name": "James",
+    "slug": "james",
+    "short": "Jas",
+    "aliases": [
+      "james",
+      "james",
+      "jas",
+      "jam"
+    ],
+    "testament": "NT",
+    "chapters": 5,
+    "verses": 108
+  },
+  {
+    "num": 60,
+    "name": "1 Peter",
+    "slug": "1-peter",
+    "short": "1 Pet",
+    "aliases": [
+      "1 peter",
+      "1-peter",
+      "1 pet",
+      "1pet",
+      "1 pe"
+    ],
+    "testament": "NT",
+    "chapters": 5,
+    "verses": 105
+  },
+  {
+    "num": 61,
+    "name": "2 Peter",
+    "slug": "2-peter",
+    "short": "2 Pet",
+    "aliases": [
+      "2 peter",
+      "2-peter",
+      "2 pet",
+      "2pet",
+      "2 pe"
+    ],
+    "testament": "NT",
+    "chapters": 3,
+    "verses": 61
+  },
+  {
+    "num": 62,
+    "name": "1 John",
+    "slug": "1-john",
+    "short": "1 John",
+    "aliases": [
+      "1 john",
+      "1-john",
+      "1 john",
+      "1jn",
+      "1 jo"
+    ],
+    "testament": "NT",
+    "chapters": 5,
+    "verses": 105
+  },
+  {
+    "num": 63,
+    "name": "2 John",
+    "slug": "2-john",
+    "short": "2 John",
+    "aliases": [
+      "2 john",
+      "2-john",
+      "2 john",
+      "2jn",
+      "2 jo"
+    ],
+    "testament": "NT",
+    "chapters": 1,
+    "verses": 13
+  },
+  {
+    "num": 64,
+    "name": "3 John",
+    "slug": "3-john",
+    "short": "3 John",
+    "aliases": [
+      "3 john",
+      "3-john",
+      "3 john",
+      "3jn",
+      "3 jo"
+    ],
+    "testament": "NT",
+    "chapters": 1,
+    "verses": 14
+  },
+  {
+    "num": 65,
+    "name": "Jude",
+    "slug": "jude",
+    "short": "Jude",
+    "aliases": [
+      "jude",
+      "jude",
+      "jude",
+      "jd"
+    ],
+    "testament": "NT",
+    "chapters": 1,
+    "verses": 25
+  },
+  {
+    "num": 66,
+    "name": "Revelation",
+    "slug": "revelation",
+    "short": "Rev",
+    "aliases": [
+      "revelation",
+      "revelation",
+      "rev",
+      "re"
+    ],
+    "testament": "NT",
+    "chapters": 22,
+    "verses": 404
+  }
+]

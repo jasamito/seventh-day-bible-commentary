@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+permalink: /404.html
+title: Page not found
+noindex: true
+---
+{%- from "partials/goto.njk" import goto -%}
+<div class="container-text">
+  <header class="page-header">
+    <h1>Page not found</h1>
+    <p class="page-intro">We couldn’t find that page. Type the verse you’re looking for, or <a href="/books/">browse the books</a>.</p>
+  </header>
+  {{ goto("notfound-goto", true) }}
+</div>
