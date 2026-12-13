@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: bible.books
+  size: 1
+  alias: book
+permalink: "/{{ book.slug }}/"
+eleventyComputed:
+  title: "{{ book.name }}"
+  description: "{{ book.name }} in the King James Version: {{ book.chapters }} chapter{% if book.chapters != 1 %}s{% endif %}. Choose a chapter."
+---
+<div class="container-text">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/books/">Books</a></nav>
+  <header class="page-header">
+    <h1>{{ book.name }}</h1>
+    <p class="page-intro">{{ book.chapters }} chapter{% if book.chapters != 1 %}s{% endif %}.{% if book.commentaryChapters.length %} Highlighted chapters have commentary.{% endif %}</p>
+  </header>
+  <ol class="chapter-grid" aria-label="Chapters">
+    {%- for n in range(1, book.chapters + 1) %}
+    {%- set has = n in book.commentaryChapters %}
+    <li><a class="chapter-link{% if has %} has-commentary{% endif %}" href="/{{ book.slug }}/{{ n }}/"{% if has %} aria-label="Chapter {{ n }}, has commentary"{% else %} aria-label="Chapter {{ n }}"{% endif %}>{{ n }}</a></li>
+    {%- endfor %}
+  </ol>
+</div>

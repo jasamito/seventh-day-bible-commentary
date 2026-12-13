@@ -1,0 +1,57 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: bible.chapters
+  size: 1
+  alias: ch
+permalink: "{{ ch.url }}"
+eleventyComputed:
+  title: "{{ ch.book }} {{ ch.chapter }}"
+  description: "{{ ch.book }} chapter {{ ch.chapter }} in the King James Version{% if ch.hasCommentary %}, with verbatim quotations from Ellen G. White and the Adventist pioneers on each verse{% endif %}."
+  noindex: "{{ ch.isDraft }}"
+---
+{%- from "partials/icons.njk" import icon -%}
+<div class="container-text"{% if ch.isDraft %} data-unpublished-page{% endif %}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/books/">Books</a> <span aria-hidden="true">›</span> <a href="/{{ ch.bookSlug }}/">{{ ch.book }}</a></nav>
+  <header class="page-header page-header--row">
+    <h1>{{ ch.book }} {{ ch.chapter }}</h1>
+    {%- if ch.isDraft %}<span class="tag tag--draft" data-unpublished>Draft</span>{% endif %}
+  </header>
+
+  <div data-pagefind-body>
+  {%- if ch.hasCommentary %}
+  <p class="chapter-hint">Tap a verse to read the commentary on it.</p>
+  {%- else %}
+  <p class="notice">There is no commentary on this chapter yet. The King James text is below.</p>
+  {%- endif %}
+
+  <ol class="verse-list">
+    {%- for v in ch.verses %}
+    <li id="v{{ v.v }}" class="verse{% if v.egw or v.pioneer %} verse--has{% endif %}">
+      {%- if ch.hasCommentary %}
+      <a class="verse-link" href="{{ ch.url }}{{ v.v }}/">
+        <span class="verse-num">{{ v.v }}</span>
+        <span class="verse-body">
+          <span class="verse-text">{{ v.t | kjv | safe }}</span>
+          <span class="verse-counts" data-pagefind-ignore>
+            {%- if v.egw %}<span class="count count--egw">{{ v.egw | plural("Ellen G. White quote", "Ellen G. White quotes") }}</span>{% endif %}
+            {%- if v.pioneer %}<span class="count count--pioneer">{{ v.pioneer | plural("pioneer quote", "pioneer quotes") }}</span>{% endif %}
+            {%- if not v.egw and not v.pioneer %}<span class="count">No quotes yet</span>{% endif %}
+          </span>
+        </span>
+        {{ icon("right", "verse-chevron") }}
+      </a>
+      {%- else %}
+      <span class="verse-num">{{ v.v }}</span>
+      <span class="verse-body"><span class="verse-text">{{ v.t | kjv | safe }}</span></span>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+  </div>
+
+  <nav class="pager" aria-label="Chapters">
+    {%- if ch.prev %}<a class="pager-link pager-prev" href="{{ ch.prev.url }}" rel="prev">{{ icon("left") }}<span>{{ ch.prev.label }}</span></a>{% else %}<span></span>{% endif %}
+    {%- if ch.next %}<a class="pager-link pager-next" href="{{ ch.next.url }}" rel="next"><span>{{ ch.next.label }}</span>{{ icon("right") }}</a>{% endif %}
+  </nav>
+</div>

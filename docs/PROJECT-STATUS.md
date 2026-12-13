@@ -1,0 +1,56 @@
+# Project Status
+
+Last updated: 2026-12-13
+
+## Done
+
+- **2026-12-11**: Prototype restructured onto the Nature's Lesson Book model: `website/` (new git repository, nothing committed yet) and `private/` (outside git). The prototype's files are archived in `private/archive/prototype-2026-12-10/` and its old git history (authored with the ministry address) in `private/archive/prototype-git-2026-12-10/`. Genesis 1 moved to `private/drafts/commentary/genesis/01.json`.
+- **2026-12-11**: RESEARCH_SPEC.md revised by the owner: 1BC–7ABC, devotionals, Letters and Manuscripts and Manuscript Releases now allowed; Letters and Manuscripts (with MR) form the last priority tier; new no-duplicate rule.
+- **2026-12-11**: `scripts/verify_commentary.py` updated to match: new allowed sources, Lt/Ms tier, duplicate check (same paragraph twice in a chapter; or the passage exists in a source the rule prefers, found through the library's full-text index). It checks both `data/commentary/` and `../private/drafts/commentary/`.
+- **2026-12-11**: Genesis 1 draft brought into line with the no-duplicate rule: TM 135.3 → PH086 33.2, CT 185.1–185.2 → SpTEd 58.1, MH 415.1 → 8T 264.1 (details in `private/research/genesis/01.md`). `npm run verify:quotes`: **passed**, 76 entries, 93 paragraphs, no duplicates.
+- **2026-12-11**: Site rebuilt: Eleventy 3.1.8 (input `source/`, output `site/`), plain CSS with light and dark themes (Tailwind removed), self-hosted fonts, no inline scripts, service worker removed (manifest and icons kept), `.com` canonical, local-only preview server on port 8081, build-time chapter check, `verify-build.mjs`, `_headers` with a strict CSP, sitemap, robots, 404, Open Graph image. New reading design: go-to-verse box, book and chapter grids, chapter pages with per-verse counts, verse pages with Ellen G. White / Pioneers tabs, copy button.
+- **2026-12-11**: `npm test` passed (production build: 1,261 pages, no drafts). Browser check of the dev preview at 390 px and 1280 px, light and dark: no horizontal scrolling, tabs, theme toggle and go-to-verse working.
+
+- **2026-12-11**: Owner reviewed the look on desktop and approved it. At the owner's request: Book / Chapter / Verse dropdown picker added as the main way to find a verse (home page and header pop-up; typing box kept below it; "•" marks commentary); Old and New Testament books now both shown, without tabs. The verse-page Ellen G. White / Pioneers tabs stay.
+- **2026-12-11**: At the owner's request (modelled on kingjamesbibleonline.org), the picker and search moved into a bar under the header on every page: on phones a search icon plus Book / Chapter / Verse / ›, the icon opening a search row above; on desktop the search box on the left and the picker on the right. The home-page finder and the header pop-up were removed. `npm test` passed.
+- **2026-12-11**: Owner approved the site wording (Home, About, Privacy). Genesis 1:3–5 now quotes the original letter Lt 31, 1898, par. 25 ("made the world"), with a recorded `duplicateException`, because the 1898 pamphlet PH086 33.2 that the rule prefers reads "made the work in six days". The quote checker now supports owner-approved exceptions (RESEARCH_SPEC.md §3). `npm run verify:quotes` and `npm test` passed.
+- **2026-12-13**: GitHub setup steps 1–4 done. Owner created the public repository `jasamito/seventh-day-bible-commentary` (README only); `taco-ai-writer` forked it. Ruleset `protect-main` active on the default branch (confirmed through the API): pull request required, stale approvals dismissed, `check` status required, deletion and force pushes blocked, AI account can't bypass. Owner reported the repository settings on (Dependabot alerts, secret scanning, push protection; Actions read-only, can't create or approve pull requests; first-time contributors need approval). Owner added `.github/workflows/check.yml` through the website (pull request #1, merged; `check` passed on the pull request and on `main`; the file matches `private/setup/check.yml` byte for byte). The ruleset then went to 1 required approval plus approval of the most recent push (confirmed through the API). It had to start at 0, because the owner can't approve their own workflow pull request. Owner synced the fork (fork `main` = `e9e1242`). Local git identity: `taco-ai-writer` with its noreply email.
+
+## In progress
+
+- Genesis 1 draft: ready for the owner's final review in the local preview before its pull request (after the GitHub setup).
+
+## Known issues
+
+- Search works only on the production build (`npm test` → `npm run preview`), which has no commentary until a chapter is published.
+- `npm run dev:tailnet` will likely need the same Windows Firewall change as Nature's Lesson Book before the iPhone can reach it.
+
+## Next steps
+
+1. **GitHub setup**: steps 1–4 done 2026-12-13; next the first pull request `site/initial-setup`, then the 15 security tests ([DEPLOYMENT.md](DEPLOYMENT.md)).
+2. Genesis 1 through the content workflow.
+3. Cloudflare Pages and the two domains.
+
+## Decisions log
+
+| Date | Decision |
+|---|---|
+| 2026-12-11 | Project lives at `E:\04_PERSONAL\websites\seventh-day-commentary\` (moved from `03_REVELATION_PUBLISHING` on 2026-12-11) |
+| 2026-12-11 | Name **Seventh Day Bible Commentary**: two words, no hyphen, anywhere |
+| 2026-12-11 | **seventhdaybiblecommentary.com** canonical; `.org` 301-redirects to it |
+| 2026-12-11 | Personal website, not Revelation Publishing: no ministry branding, email or contact details |
+| 2026-12-11 | GitHub `jasamito/seventh-day-bible-commentary` (public); AI works as `taco-ai-writer` from its fork |
+| 2026-12-11 | Content: verbatim quotations from Ellen G. White and the early Adventist pioneers on KJV verses or ranges |
+| 2026-12-11 | No PWA service worker at launch; manifest and icons kept |
+| 2026-12-11 | Plain CSS, no Tailwind; light/dark mode |
+| 2026-12-11 | Allowed EGW sources widened (1BC–7ABC, devotionals, Lt/Ms, MR); no-duplicate rule: original over compilation, then higher tier, then earliest printing; MR ranked with Lt/Ms |
+| 2026-12-11 | Verse pages use tabs (Ellen G. White / Pioneers) rather than stacked sections; owner asked for a simple, phone-first design and allowed a new style |
+| 2026-12-11 | Finding a verse: a bar under the header on every page, like kingjamesbibleonline.org: phones show a search icon + Book / Chapter / Verse dropdowns (the icon opens a search row); desktop shows search left, dropdowns right. Testament book lists shown together, no tabs. Phone testing of the preview not needed (owner) |
+| 2026-12-11 | Site wording (Home, About, Privacy) approved by the owner |
+| 2026-12-11 | Genesis 1:3–5 quotes the original letter Lt 31, 1898, par. 25 (to Uriah Smith) rather than PH086 33.2, whose printing reads "work" for "world"; recorded as an owner-approved `duplicateException` naming PH086 33.2. (Briefly TM 135.3 earlier the same day.) Owner exceptions to the no-duplicate rule are allowed, entry by entry |
+| 2026-12-11 | Input folder `source/` (as on Nature's Lesson Book); every KJV chapter gets a page, verse pages only for chapters with commentary |
+
+## Open questions
+
+- RSS feed of new chapters: wanted?
+- Visitor statistics (Cloudflare Web Analytics, cookieless): wanted?

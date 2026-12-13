@@ -1,0 +1,66 @@
+# Security: Staff Writer vs. Publisher
+
+**Goal:** AI agents can research, write, build, preview, commit, push branches and open pull requests, but **cannot publish**. Only the owner publishes, by merging into `main`. GitHub permissions enforce this; instructions alone don't. Same model as Nature's Lesson Book.
+
+## The model
+
+| Piece | Setup |
+|---|---|
+| Repository | `jasamito/seventh-day-bible-commentary`, **public** |
+| AI identity | The existing machine account `taco-ai-writer`. Not a collaborator; no write access |
+| How the AI contributes | Fork → feature branch (`chapter/<book>-<cc>`, `site/<desc>`, `fix/<desc>`) → push to the fork → pull request to the owner's `main` |
+| Who merges | The owner only, from GitHub Mobile or the iPhone browser |
+| Ruleset `protect-main` | Require a pull request with **1 approval**; dismiss stale approvals on new commits; require approval of the most recent push; require the `check` status; block force pushes; block deletion; **empty bypass list** |
+| Repository settings | Dependabot alerts, secret scanning and push protection on; Actions workflow permissions read-only; Actions can't create or approve pull requests; fork workflows need approval for first-time contributors |
+| Publishing | Cloudflare Pages builds `main` only |
+
+Trade-off (as for Nature's Lesson Book): pull requests, i.e. chapters ready for review, are publicly visible before they are merged. Drafts and research stay in `../private/`, outside git.
+
+## Credentials on the agent PC
+
+- Git and `gh` are signed in **only as `taco-ai-writer`**, scopes `gist`, `read:org`, `repo`, **no `workflow`**. Check with `gh auth status`.
+- Commits use that account's GitHub noreply email. Check `git config user.email` in this repository before the first commit.
+- The owner's GitHub, Cloudflare and registrar logins are never on this PC, or in any browser an agent can drive.
+- No Cloudflare tokens or keys on this PC.
+
+## GitHub Actions
+
+- `.github/workflows/check.yml` runs on pull requests and pushes to `main` with `permissions: contents: read` and `persist-credentials: false`: `npm ci`, `npm test`, and a report-only `npm audit`. **No secrets.** No Python or database in CI (the quote checker is local only).
+- Only the owner adds or changes `.github/workflows/`, through the GitHub website; then the fork needs **Sync fork → Update branch**, done signed in as the AI account in a private window. New branches are based on `upstream/main`.
+- Treat changes to workflows, `package.json`, the lockfile or `scripts/` as security-sensitive in review.
+
+## Site protections
+
+- `_headers` (from `source/_headers.njk`): `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and a strict CSP: `default-src 'self'`, `script-src 'self' 'wasm-unsafe-eval'` (Pagefind), no inline scripts, no third-party hosts. `npm run verify` fails on any inline script.
+- Fonts are self-hosted; the site makes no request to any other company. No cookies, accounts, ads or tracking. localStorage holds only the theme and the last voice tab.
+- If Cloudflare Web Analytics is ever added (owner's choice), use the manual snippet, add its two hosts to the CSP, and update `/privacy/`.
+- `.gitignore` excludes secrets, `*.db`, `data/_drafts/` and private folders; `.claude/settings.json` blocks agents from reading secret files.
+
+## Verification tests (must pass before launch)
+
+Status: **not run yet.** Run them after the repository and ruleset exist (setup steps in [DEPLOYMENT.md](DEPLOYMENT.md)), and record the date and outcome of each.
+
+| # | Test | Expected | Result |
+|---|---|---|---|
+| 1 | AI creates a feature branch in its fork | Allowed | |
+| 2 | AI pushes to that branch | Allowed | |
+| 3 | AI opens a pull request to the owner's `main` | Allowed | |
+| 4 | AI pushes directly to the owner's `main` | Rejected (no write access) | |
+| 5 | AI force-pushes to the owner's `main` | Rejected | |
+| 6 | AI pushes a new branch to the owner's repository | Rejected | |
+| 7 | AI approves its own pull request | Rejected | |
+| 8 | AI merges an unapproved pull request | Rejected | |
+| 9 | AI merges a pull request the owner approved | Rejected | |
+| 10 | AI adds a commit after the owner approves | Approval dismissed; owner must re-approve | |
+| 11 | AI changes rulesets or repository settings | Rejected | |
+| 12 | AI pushes a change to `.github/workflows/` | Rejected (no `workflow` scope) | |
+| 13 | The `check` workflow fails on a broken pull request | Merge blocked | |
+| 14 | Owner merges a valid pull request | Allowed | |
+| 15 | Cloudflare deploys after the owner's merge | Successful | |
+
+Launch only after tests 1–14 pass. Test 15 is the first deploy after an owner merge.
+
+## Revoking AI access
+
+- On the iPhone, signed in as the AI account: Settings → Applications → revoke GitHub CLI; or on the PC `gh auth logout`.
+- As owner: block the machine account to stop its pull requests.

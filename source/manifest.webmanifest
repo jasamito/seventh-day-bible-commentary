@@ -1,0 +1,15 @@
+{
+  "name": "Seventh Day Bible Commentary",
+  "short_name": "Seventh Day",
+  "description": "The King James Bible with verbatim quotations from Ellen G. White and the Seventh-day Adventist pioneers.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#233c63",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+permalink: /search/
+title: Search
+description: "Search the King James text and the quotations."
+noindex: true
+---
+{%- from "partials/goto.njk" import goto -%}
+<div class="container-text">
+  <header class="page-header">
+    <h1>Search</h1>
+    <p class="page-intro">Search the Bible text and the quotations by word or phrase. To go straight to a verse, type its reference in the box at the top.</p>
+  </header>
+  <div id="search-page-ui" class="search-ui"></div>
+  <p class="notice search-page-fallback" hidden>Search works on the built site. Run <code>npm test</code> then <code>npm run preview</code> to try it locally.</p>
+  <noscript><p class="notice">Search needs JavaScript. You can also <a href="/books/">browse the books</a>.</p></noscript>
+</div>

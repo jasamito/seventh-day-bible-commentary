@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Edit(**/.env)",
+      "Write(**/.env)",
+      "Read(**/.env.*)",
+      "Edit(**/.env.*)",
+      "Write(**/.env.*)",
+      "Read(**/*.pem)",
+      "Edit(**/*.pem)",
+      "Write(**/*.pem)",
+      "Read(**/.key)",
+      "Edit(**/.key)",
+      "Write(**/.key)",
+      "Read(**/*.key)",
+      "Edit(**/*.key)",
+      "Write(**/*.key)",
+      "Read(**/*credentials*.json)",
+      "Edit(**/*credentials*.json)",
+      "Write(**/*credentials*.json)",
+      "Read(**/*secret*.json)",
+      "Edit(**/*secret*.json)",
+      "Write(**/*secret*.json)",
+      "Read(**/*token*.json)",
+      "Edit(**/*token*.json)",
+      "Write(**/*token*.json)"
+    ]
+  }
+}

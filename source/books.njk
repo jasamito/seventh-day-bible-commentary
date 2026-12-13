@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+permalink: /books/
+title: Books of the Bible
+description: "All 66 books of the King James Bible. Choose a book, then a chapter."
+---
+{%- from "partials/books.njk" import bookLists -%}
+<div class="container-text">
+  <header class="page-header">
+    <h1>Books of the Bible</h1>
+    <p class="page-intro">Choose a book, then a chapter. <span class="dot dot--inline" aria-hidden="true"></span> marks books with commentary.</p>
+  </header>
+  {{ bookLists(bible.books) }}
+</div>

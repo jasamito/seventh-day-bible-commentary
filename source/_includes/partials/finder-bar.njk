@@ -1,0 +1,50 @@
+{#- Search + Book/Chapter/Verse bar under the header, on every page.
+    Phone: one row [search icon] [Book] [Ch] [V] [›]; the icon opens a search row above it.
+    Wider screens: "Search the Bible" on the left, "Select a book" on the right.
+    Without JavaScript only the search box shows (the picker needs /books.json).
+    Included (not a macro) so it can see the page's book, chapter and verse. -#}
+{%- from "partials/icons.njk" import icon -%}
+{%- set curSlug = vp.bookSlug if vp else (ch.bookSlug if ch else (book.slug if (book and book.slug) else "")) -%}
+{%- set curCh = vp.chapter if vp else (ch.chapter if ch else "") -%}
+{%- set curV = vp.verse if vp else "" -%}
+<div class="finder-bar" data-finder>
+  <div class="container finder-inner">
+    <form class="bar-search goto" action="/search/" method="get" role="search" data-goto>
+      <label class="bar-label" for="bar-q">Search the Bible</label>
+      <div class="bar-fields">
+        <div class="goto-field">
+          {{ icon("search", "goto-icon") }}
+          <input id="bar-q" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+            placeholder="Search words or verses…" aria-controls="bar-q-list" aria-autocomplete="list">
+        </div>
+        <button type="submit" class="bar-go" aria-label="Search">{{ icon("right") }}</button>
+        <button type="button" class="bar-close" data-search-close aria-label="Close search">{{ icon("close") }}</button>
+      </div>
+      <ul id="bar-q-list" class="goto-list" role="listbox" aria-label="Suggestions" hidden></ul>
+    </form>
+
+    <form class="picker" data-picker aria-label="Select a book, chapter and verse">
+      <button type="button" class="bar-icon" data-search-open aria-label="Search the Bible" aria-expanded="false" aria-controls="bar-q">{{ icon("search") }}</button>
+      <label class="picker-field picker-book">
+        <span class="bar-label">Select a book</span>
+        <select data-pick="book" aria-label="Book">
+          <optgroup label="Old Testament">
+            {%- for b in bible.books %}{% if b.testament == "OT" %}<option value="{{ b.slug }}"{% if b.slug == curSlug %} selected{% endif %}>{{ b.name }}{% if b.commentaryChapters.length %} •{% endif %}</option>{% endif %}{% endfor %}
+          </optgroup>
+          <optgroup label="New Testament">
+            {%- for b in bible.books %}{% if b.testament == "NT" %}<option value="{{ b.slug }}"{% if b.slug == curSlug %} selected{% endif %}>{{ b.name }}{% if b.commentaryChapters.length %} •{% endif %}</option>{% endif %}{% endfor %}
+          </optgroup>
+        </select>
+      </label>
+      <label class="picker-field picker-num">
+        <span class="bar-label">Chapter</span>
+        <select data-pick="chapter" aria-label="Chapter"><option value="{{ curCh or 1 }}">{{ curCh or 1 }}</option></select>
+      </label>
+      <label class="picker-field picker-num">
+        <span class="bar-label">Verse</span>
+        <select data-pick="verse" aria-label="Verse">{% if curV %}<option value="{{ curV }}">{{ curV }}</option>{% else %}<option value="">All</option>{% endif %}</select>
+      </label>
+      <button type="submit" class="bar-go" aria-label="Go to the chosen book, chapter and verse">{{ icon("right") }}</button>
+    </form>
+  </div>
+</div>

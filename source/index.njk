@@ -1,0 +1,42 @@
+---
+layout: layouts/base.njk
+permalink: /
+---
+{%- from "partials/books.njk" import bookLists -%}
+<section class="hero">
+  <div class="container-text">
+    <h1 class="hero-title">Seventh Day Bible Commentary</h1>
+    <p class="hero-lead">Read the King James Bible verse by verse, with what Ellen G. White and the early Adventist pioneers wrote about it, in their own words.</p>
+  </div>
+</section>
+
+<div class="container-text home-body">
+  <section class="home-section" aria-labelledby="available-heading">
+    <h2 id="available-heading" class="section-title">Chapters with commentary</h2>
+    {%- if bible.available.length %}
+    <ul class="chip-list">
+      {%- for c in bible.available %}
+      <li><a class="chip" href="{{ c.url }}">{{ c.book }} {{ c.chapter }}{% if c.isDraft %} <span class="tag tag--draft" data-unpublished>Draft</span>{% endif %}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="muted">Commentary is being added one chapter at a time. Every chapter of the King James Bible can already be read.</p>
+    {%- endif %}
+  </section>
+
+  <section class="home-section" aria-labelledby="books-heading">
+    <h2 id="books-heading" class="section-title">Books of the Bible</h2>
+    {{ bookLists(bible.books, 3) }}
+  </section>
+
+  <section class="home-section voices" aria-label="The two voices">
+    <div class="voice-card voice-card--egw">
+      <p class="voice-name">Ellen G. White</p>
+      <p>Her books, articles, letters and manuscripts. Each passage is quoted once, from its original source.</p>
+    </div>
+    <div class="voice-card voice-card--pioneer">
+      <p class="voice-name">Adventist pioneers</p>
+      <p>J. N. Andrews, Uriah Smith, James White, J. H. and E. J. Waggoner, A. T. Jones, S. N. Haskell and others.</p>
+    </div>
+  </section>
+</div>
