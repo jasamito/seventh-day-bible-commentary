@@ -15,10 +15,11 @@ Last updated: 2026-12-13
 - **2026-12-11**: At the owner's request (modelled on kingjamesbibleonline.org), the picker and search moved into a bar under the header on every page: on phones a search icon plus Book / Chapter / Verse / ›, the icon opening a search row above; on desktop the search box on the left and the picker on the right. The home-page finder and the header pop-up were removed. `npm test` passed.
 - **2026-12-11**: Owner approved the site wording (Home, About, Privacy). Genesis 1:3–5 now quotes the original letter Lt 31, 1898, par. 25 ("made the world"), with a recorded `duplicateException`, because the 1898 pamphlet PH086 33.2 that the rule prefers reads "made the work in six days". The quote checker now supports owner-approved exceptions (RESEARCH_SPEC.md §3). `npm run verify:quotes` and `npm test` passed.
 - **2026-12-13**: GitHub setup steps 1–4 done. Owner created the public repository `jasamito/seventh-day-bible-commentary` (README only); `taco-ai-writer` forked it. Ruleset `protect-main` active on the default branch (confirmed through the API): pull request required, stale approvals dismissed, `check` status required, deletion and force pushes blocked, AI account can't bypass. Owner reported the repository settings on (Dependabot alerts, secret scanning, push protection; Actions read-only, can't create or approve pull requests; first-time contributors need approval). Owner added `.github/workflows/check.yml` through the website (pull request #1, merged; `check` passed on the pull request and on `main`; the file matches `private/setup/check.yml` byte for byte). The ruleset then went to 1 required approval plus approval of the most recent push (confirmed through the API). It had to start at 0, because the owner can't approve their own workflow pull request. Owner synced the fork (fork `main` = `e9e1242`). Local git identity: `taco-ai-writer` with its noreply email.
+- **2026-12-13**: GitHub setup steps 5–6 done. PR #2 `site/initial-setup` (the site, no commentary chapters) approved and merged by the owner; `check` passed on the pull request and on `main`. Security tests 1–14 passed (details in [SECURITY.md](SECURITY.md)); PR #4 (deliberately broken) failed `check` and was closed unmerged. Test 15 waits for Cloudflare Pages.
 
 ## In progress
 
-- Genesis 1 draft: ready for the owner's final review in the local preview before its pull request (after the GitHub setup).
+- Genesis 1 draft: ready for the owner's final review in the local preview before its pull request (the GitHub setup is done).
 
 ## Known issues
 
@@ -27,9 +28,8 @@ Last updated: 2026-12-13
 
 ## Next steps
 
-1. **GitHub setup**: steps 1–4 done 2026-12-13; next the first pull request `site/initial-setup`, then the 15 security tests ([DEPLOYMENT.md](DEPLOYMENT.md)).
-2. Genesis 1 through the content workflow.
-3. Cloudflare Pages and the two domains.
+1. Genesis 1 through the content workflow (owner's final preview review, then pull request `chapter/genesis-01`).
+2. Cloudflare Pages and the two domains; then security test 15.
 
 ## Decisions log
 
