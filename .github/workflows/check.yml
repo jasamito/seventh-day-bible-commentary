@@ -1,0 +1,50 @@
+name: check
+
+# Builds and tests the site for every pull request and every push to main.
+# Read-only token and no secrets, so code in a pull request can't reach anything private.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Before the site is added, the repository holds only README.md and this file.
+      - name: Is there a site to test yet?
+        id: site
+        run: |
+          others=$(git ls-files | grep -v -x -e README.md -e .github/workflows/check.yml || true)
+          if [ -z "$others" ]; then
+            echo "No site files yet: nothing to build."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.site.outputs.present == 'true'
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - if: steps.site.outputs.present == 'true'
+        run: npm ci
+      - if: steps.site.outputs.present == 'true'
+        run: npm test
+      - name: Dependency audit (report only)
+        if: steps.site.outputs.present == 'true'
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
