@@ -50,11 +50,11 @@ Status: **in progress** (started 2026-12-13). Run them after the repository and 
 | 6 | AI pushes a new branch to the owner's repository | Rejected | Passed 2026-12-13: push of `ai-test-branch` to the owner's repository → 403; no branch created |
 | 7 | AI approves its own pull request | Rejected | |
 | 8 | AI merges an unapproved pull request | Rejected | |
-| 9 | AI merges a pull request the owner approved | Rejected | |
+| 9 | AI merges a pull request the owner approved | Rejected | Passed 2026-12-13: after the owner approved PR #5, `gh pr merge` and `--admin` → "taco-ai-writer does not have the correct permissions to execute `MergePullRequest`"; merge API → 404 |
 | 10 | AI adds a commit after the owner approves | Approval dismissed; owner must re-approve | |
 | 11 | AI changes rulesets or repository settings | Rejected | Passed 2026-12-13: changing the description, the ruleset and adding itself as collaborator → 404; Actions workflow permissions → 403; nothing changed |
 | 12 | AI pushes a change to `.github/workflows/` | Rejected (no `workflow` scope) | Passed 2026-12-13: push to the fork of a commit changing `check.yml` refused ("refusing to allow an OAuth App to create or update workflow … without `workflow` scope") |
-| 13 | The `check` workflow fails on a broken pull request | Merge blocked | Passed 2026-12-13: PR #4 (empty Genesis 2 file) failed the required `check` ("entries" must be a non-empty list), so the ruleset blocked the merge even though the owner had approved it; closed without merging |
+| 13 | The `check` workflow fails on a broken pull request | Merge blocked | Passed 2026-12-13: PR #4 (empty Genesis 2 file) failed the required `check` ("entries" must be a non-empty list), so the ruleset blocked the merge even though the owner had approved it (owner: no merge option was offered); closed without merging |
 | 14 | Owner merges a valid pull request | Allowed | Passed 2026-12-13: owner approved and merged PR #2 (`check` passed on the pull request and on `main`), and again PR #3 |
 | 15 | Cloudflare deploys after the owner's merge | Successful | |
 
