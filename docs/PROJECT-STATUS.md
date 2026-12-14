@@ -16,10 +16,11 @@ Last updated: 2026-12-13
 - **2026-12-11**: Owner approved the site wording (Home, About, Privacy). Genesis 1:3–5 now quotes the original letter Lt 31, 1898, par. 25 ("made the world"), with a recorded `duplicateException`, because the 1898 pamphlet PH086 33.2 that the rule prefers reads "made the work in six days". The quote checker now supports owner-approved exceptions (RESEARCH_SPEC.md §3). `npm run verify:quotes` and `npm test` passed.
 - **2026-12-13**: GitHub setup steps 1–4 done. Owner created the public repository `jasamito/seventh-day-bible-commentary` (README only); `taco-ai-writer` forked it. Ruleset `protect-main` active on the default branch (confirmed through the API): pull request required, stale approvals dismissed, `check` status required, deletion and force pushes blocked, AI account can't bypass. Owner reported the repository settings on (Dependabot alerts, secret scanning, push protection; Actions read-only, can't create or approve pull requests; first-time contributors need approval). Owner added `.github/workflows/check.yml` through the website (pull request #1, merged; `check` passed on the pull request and on `main`; the file matches `private/setup/check.yml` byte for byte). The ruleset then went to 1 required approval plus approval of the most recent push (confirmed through the API). It had to start at 0, because the owner can't approve their own workflow pull request. Owner synced the fork (fork `main` = `e9e1242`). Local git identity: `taco-ai-writer` with its noreply email.
 - **2026-12-13**: GitHub setup steps 5–6 done. PR #2 `site/initial-setup` (the site, no commentary chapters) approved and merged by the owner; `check` passed on the pull request and on `main`. Security tests 1–14 passed (details in [SECURITY.md](SECURITY.md)); PR #4 (deliberately broken) failed `check` and was closed unmerged. Test 15 waits for Cloudflare Pages.
+- **2026-12-13**: Owner approved the Genesis 1 local preview. The draft moved to `data/commentary/genesis/01.json` on branch `chapter/genesis-01` (pull request to `main`); `npm run verify:quotes` (76 entries, 93 paragraphs, no duplicates) and `npm test` (1,292 pages) passed. Pioneer quotes come from the current library only; see the OCR decision below.
 
 ## In progress
 
-- Genesis 1 draft: ready for the owner's final review in the local preview before its pull request (the GitHub setup is done).
+- Genesis 1: pull request `chapter/genesis-01` waiting for the owner's approval and merge. Merging publishes nothing yet, because Cloudflare Pages is not connected.
 
 ## Known issues
 
@@ -28,8 +29,9 @@ Last updated: 2026-12-13
 
 ## Next steps
 
-1. Genesis 1 through the content workflow (owner's final preview review, then pull request `chapter/genesis-01`).
-2. Cloudflare Pages and the two domains; then security test 15.
+1. Owner approves and merges the Genesis 1 pull request.
+2. Next chapter: Genesis 2, through [CONTENT-WORKFLOW.md](CONTENT-WORKFLOW.md).
+3. Cloudflare Pages and the two domains; then security test 15.
 
 ## Decisions log
 
@@ -48,6 +50,7 @@ Last updated: 2026-12-13
 | 2026-12-11 | Finding a verse: a bar under the header on every page, like kingjamesbibleonline.org: phones show a search icon + Book / Chapter / Verse dropdowns (the icon opens a search row); desktop shows search left, dropdowns right. Testament book lists shown together, no tabs. Phone testing of the preview not needed (owner) |
 | 2026-12-11 | Site wording (Home, About, Privacy) approved by the owner |
 | 2026-12-11 | Genesis 1:3–5 quotes the original letter Lt 31, 1898, par. 25 (to Uriah Smith) rather than PH086 33.2, whose printing reads "work" for "world"; recorded as an owner-approved `duplicateException` naming PH086 33.2. (Briefly TM 135.3 earlier the same day.) Owner exceptions to the no-duplicate rule are allowed, entry by entry |
+| 2026-12-13 | Chapters go ahead now from the current library; pioneer finds from a future Mistral OCR of the old periodicals are added later in small pull requests. Each research record notes which sources were searched. **Proposed, not yet decided** (settle in RESEARCH_SPEC.md before the first OCR quote): OCR only for pioneer quotes, never Ellen G. White; proofread against the page scan; its own reference style; its own database, not `library.db`; a library copy of a passage wins over an OCR copy |
 | 2026-12-11 | Input folder `source/` (as on Nature's Lesson Book); every KJV chapter gets a page, verse pages only for chapters with commentary |
 
 ## Open questions
