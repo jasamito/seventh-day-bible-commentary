@@ -13,7 +13,7 @@ This specification governs all research, curation, formatting, and automated ver
 3. **Optional Verbatim Source Title:** Each entry may include a `sourceTitle` drawn directly from the `heading` field of `library.db` (original chapter title or periodical article title; for periodical headings prefixed with the issue date already shown in `ref`, the exact title after the em-dash is allowed). Never invent or paraphrase a `sourceTitle`.
 4. **Two Clearly Separated Voices:** Ellen G. White and Seventh-day Adventist Pioneers are strictly separated in data (`"voice": "egw"` vs. `"voice": "pioneer"`), displayed with Ellen G. White on top and Pioneers below when viewing Both, and individually toggleable (`Both` / `Ellen White Only` / `Pioneers Only`).
 5. **Context & Verse-Range Integrity:** Always inspect surrounding paragraphs (`lookup_reference(context=2)`) before selecting a quote. Attach quotes to either a single verse (`verseStart == verseEnd`) or a verse range (`verseStart < verseEnd`, e.g., `Gen 1:1–2` or `Gen 1:26–27`) so multi-verse passages are never duplicated across adjacent verses.
-6. **No Duplicate Quotes:** The same passage is never shown twice. When it appears in more than one source (for example in *The Desire of Ages* and again in a devotional), only the copy chosen by the rule in §3 is shown; the other copies are left out. Within a chapter, the same paragraph is never attached to two entries; use a verse range instead.
+6. **No Duplicate Quotes:** The same passage is never shown twice. When it appears in more than one source (for example in *The Desire of Ages* and again in a devotional), only the copy chosen by the rule in §3 is shown; the other copies are left out. Within a chapter, the same paragraph is never attached to two entries; use a verse range instead. A paragraph **may** appear again in another chapter when it speaks to verses there too (owner decision 2026-12-14).
 
 ---
 
@@ -97,12 +97,13 @@ Only the owner may set this rule aside for a single entry, for example when the 
   - Exclude `section == "BIBLIOGRAPHY"`.
   - Exclude hidden authors and their periodical author codes: **A. G. Daniells (`AGD`)**, **W. W. Prescott (`WWP`)**, and **P. T. Magan (`PTM`)**.
 - Also exclude non-commentary administrative/historical reference entries inside `MISCELLANEOUS TITLES` (`MBC`, `APBP`, `MMM`, `SUS`, `FB`).
+- Exclude A. T. Jones's 1908 articles in *The Medical Missionary* (`MEDM`), written after his break with church leadership (owner decision 2026-12-14). His earlier writings stay allowed. Not yet enforced by `verify_commentary.py`.
 
 ### Pioneer Research Protocol (Per Chapter / Per Verse)
 1. **19th-Century Citation Variants:** Search across common 19th-century citation formats (e.g., `"Gen. 1:1"`, `"Gen 1:1"`, `"Genesis 1:1"`, `"Gen. i. 1"`, `"Genesis i"`).
 2. **Distinctive KJV Key-Phrase Searches:** Search memorable KJV phrases from the verse (e.g., `"without form, and void"`, `"Let us make man in our image"`, `"firmament in the midst"`).
 3. **Substantive Exposition Filter:** Reject mere proof-text lists, passing mentions, or bare Bible quotations where the pioneer does not actually expound or illuminate the verse.
-4. **Deduplicate Reprints:** Pioneers frequently reprinted articles between *Review and Herald*, *Signs of the Times*, and books (e.g., Andrews's *History of the Sabbath*, Uriah Smith's *Daniel and the Revelation*, J. H. Waggoner's *Creation and Redemption*). Select the clearest, best-preserved primary printing and avoid redundant duplicates of the same argument.
+4. **Deduplicate Reprints:** Pioneers frequently reprinted articles between *Review and Herald*, *Signs of the Times*, and books (e.g., Andrews's *History of the Sabbath*, Uriah Smith's *Daniel and the Revelation*, J. H. Waggoner's *Creation and Redemption*). Select the clearest, best-preserved primary printing and avoid redundant duplicates of the same argument. A clean later edition may be preferred over an earlier printing with misprints (e.g. Uriah Smith's 1897 *Here and Hereafter* over the 1884 *Man's Nature and Destiny*; owner decision 2026-12-14).
 5. **Ordering:** Order pioneer quotes within a verse chronologically (oldest first) or by thematic/book coherence when a single author expounds a passage across consecutive paragraphs, displaying the author's full name, year, and exact printed reference.
 
 ---

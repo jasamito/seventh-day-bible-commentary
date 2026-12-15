@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-13
+Last updated: 2026-12-14
 
 ## Done
 
@@ -18,9 +18,15 @@ Last updated: 2026-12-13
 - **2026-12-13**: GitHub setup steps 5–6 done. PR #2 `site/initial-setup` (the site, no commentary chapters) approved and merged by the owner; `check` passed on the pull request and on `main`. Security tests 1–14 passed (details in [SECURITY.md](SECURITY.md)); PR #4 (deliberately broken) failed `check` and was closed unmerged. Test 15 waits for Cloudflare Pages.
 - **2026-12-13**: Owner approved the Genesis 1 local preview. The draft moved to `data/commentary/genesis/01.json` on branch `chapter/genesis-01` (pull request to `main`); `npm run verify:quotes` (76 entries, 93 paragraphs, no duplicates) and `npm test` (1,292 pages) passed. Pioneer quotes come from the current library only; see the OCR decision below.
 
+- **2026-12-14**: Owner merged Genesis 1 (PR #6).
+- **2026-12-14**: Genesis 3–7 drafted by helper agents (Gemini 4 Neon, from the brief in `private/agent-briefs/chapter-brief.md`), each checked by Claude (`verify_commentary.py` plus a relevance spot check). Genesis 2 was drafted 2026-12-13. All in `private/drafts/`, `npm run verify:quotes` passed.
+- **2026-12-14**: Owner decisions applied: A. T. Jones's 1908 *Medical Missionary* entries removed (2 from Genesis 1, 27 from the Genesis 2–7 drafts); Genesis 6:5 quotes the clean `RH December 27, 1898, par. 11` with an owner-approved `duplicateException` over `ST October 6, 1898, par. 9`.
+
 ## In progress
 
-- Genesis 1: pull request `chapter/genesis-01` waiting for the owner's approval and merge. Merging publishes nothing yet, because Cloudflare Pages is not connected.
+- Genesis 2–7 drafts waiting for the owner's local preview.
+- Revision pass on the drafts: trim 5:22 to the pertinent quotes; add back paragraphs left out only because an earlier chapter used them (now allowed); fill pioneer gaps left by the A. T. Jones removal where real exposition exists.
+- Genesis 8 onward: helper agents, one chapter at a time.
 
 ## Known issues
 
@@ -29,8 +35,8 @@ Last updated: 2026-12-13
 
 ## Next steps
 
-1. Owner approves and merges the Genesis 1 pull request.
-2. Next chapter: Genesis 2, through [CONTENT-WORKFLOW.md](CONTENT-WORKFLOW.md).
+1. Owner previews Genesis 2–7; each approved chapter gets its own pull request.
+2. Remaining Genesis chapters, through [CONTENT-WORKFLOW.md](CONTENT-WORKFLOW.md).
 3. Cloudflare Pages and the two domains; then security test 15.
 
 ## Decisions log
@@ -51,6 +57,12 @@ Last updated: 2026-12-13
 | 2026-12-11 | Site wording (Home, About, Privacy) approved by the owner |
 | 2026-12-11 | Genesis 1:3–5 quotes the original letter Lt 31, 1898, par. 25 (to Uriah Smith) rather than PH086 33.2, whose printing reads "work" for "world"; recorded as an owner-approved `duplicateException` naming PH086 33.2. (Briefly TM 135.3 earlier the same day.) Owner exceptions to the no-duplicate rule are allowed, entry by entry |
 | 2026-12-13 | Chapters go ahead now from the current library; pioneer finds from a future Mistral OCR of the old periodicals are added later in small pull requests. Each research record notes which sources were searched. **Proposed, not yet decided** (settle in RESEARCH_SPEC.md before the first OCR quote): OCR only for pioneer quotes, never Ellen G. White; proofread against the page scan; its own reference style; its own database, not `library.db`; a library copy of a passage wins over an OCR copy |
+| 2026-12-14 | A paragraph may appear in more than one chapter (still once per chapter) |
+| 2026-12-14 | No A. T. Jones 1908 *Medical Missionary* articles; his earlier writings stay |
+| 2026-12-14 | Pioneers: a clean later edition may be preferred over a misprinted earlier one (Uriah Smith 1897 HHMLD over 1884 MND) |
+| 2026-12-14 | Keep the *Spiritual Gifts* vol. 3 "amalgamation" passages (3SG 64.1, 3SG 75.2) on Genesis 6: the commentary is a finding resource |
+| 2026-12-14 | Genesis 6:5: `RH December 27, 1898, par. 11` approved over the misprinted `ST October 6, 1898, par. 9` |
+| 2026-12-14 | Genesis 5:22: trim the less pertinent devotional quotes; keep all that really speak to the verse, even if long |
 | 2026-12-11 | Input folder `source/` (as on Nature's Lesson Book); every KJV chapter gets a page, verse pages only for chapters with commentary |
 
 ## Open questions
