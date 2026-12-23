@@ -1,0 +1,49 @@
+{
+  "book": "Genesis",
+  "bookSlug": "genesis",
+  "chapter": 36,
+  "status": "complete",
+  "lastVerified": "2026-12-22",
+  "entries": [
+    {
+      "id": "gen-36-6-8-egw-1",
+      "voice": "egw",
+      "verseStart": 6,
+      "verseEnd": 8,
+      "ref": "PP 207.2–207.3",
+      "workCode": "PP",
+      "workTitle": "Patriarchs and Prophets",
+      "year": "1890",
+      "sourceTitle": "Chapter 19—The Return to Canaan",
+      "author": "Ellen G. White",
+      "paragraphs": [
+        {
+          "ref": "PP 207.2",
+          "text": "Jacob and Esau met at the deathbed of their father. Once the elder brother had looked forward to this event as an opportunity for revenge, but his feelings had since greatly changed. And Jacob, well content with the spiritual blessings of the birthright, resigned to the elder brother the inheritance of their father’s wealth—the only inheritance that Esau sought or valued. They were no longer estranged by jealousy or hatred, yet they parted, Esau removing to Mount Seir. God, who is rich in blessing, had granted to Jacob worldly wealth, in addition to the higher good that he had sought. The possessions of the two brothers “were more than that they might dwell together; and the land wherein they were strangers could not bear them because of their cattle.” This separation was in accordance with the divine purpose concerning Jacob. Since the brothers differed so greatly in regard to religious faith, it was better for them to dwell apart."
+        },
+        {
+          "ref": "PP 207.3",
+          "text": "Esau and Jacob had alike been instructed in the knowledge of God, and both were free to walk in His commandments and to receive His favor; but they had not both chosen to do this. The two brothers had walked in different ways, and their paths would continue to diverge more and more widely."
+        }
+      ]
+    },
+    {
+      "id": "gen-36-43-egw-1",
+      "voice": "egw",
+      "verseStart": 43,
+      "verseEnd": 43,
+      "ref": "PP 423.2",
+      "workCode": "PP",
+      "workTitle": "Patriarchs and Prophets",
+      "year": "1890",
+      "sourceTitle": "Chapter 38—The Journey Around Edom",
+      "author": "Ellen G. White",
+      "paragraphs": [
+        {
+          "ref": "PP 423.2",
+          "text": "In the directions first given to Moses concerning their passage through Edom, after declaring that the Edomites should be afraid of Israel, the Lord had forbidden His people to make use of this advantage against them. Because the power of God was engaged for Israel, and the fears of the Edomites would make them an easy prey, the Hebrews were not therefore to prey upon them. The command given them was, “Take ye good heed unto yourselves therefore: meddle not with them; for I will not give you of their land, no, not so much as a foot breadth; because I have given Mount Seir unto Esau for a possession.” Deuteronomy 2:4, 5. The Edomites were descendants of Abraham and Isaac, and for the sake of these His servants, God had shown favor to the children of Esau. He had given them Mount Seir for a possession, and they were not to be disturbed unless by their sins they should place themselves beyond the reach of His mercy. The Hebrews were to dispossess and utterly destroy the inhabitants of Canaan, who had filled up the measure of their iniquity but the Edomites were still probationers, and as such were to be mercifully dealt with. God delights in mercy, and He manifests His compassion before He inflicts His judgments. He teaches Israel to spare the people of Edom, before requiring them to destroy the inhabitants of Canaan."
+        }
+      ]
+    }
+  ]
+}
