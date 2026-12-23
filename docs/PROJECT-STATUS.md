@@ -26,10 +26,11 @@ Last updated: 2026-12-22
 - **2026-12-22**: Owner answered the 23 open questions on Genesis 2–50 (`private/research/genesis/OWNER-QUESTIONS-2026-12-22.md`). Drafts updated: Gen 5:28–29 gains `1884 JHW, AERS 309.3`; Gen 11 loses `4T 29.3`; Gen 24 loses the unsigned `ARSH Aug. 4, 1863, p. 76`. New rules in RESEARCH_SPEC.md §2 and §4.
 - **2026-12-22**: `verify_commentary.py` now also rejects EGW pamphlets printed after 1915 (and ranks them as compilations, so `PH144 7.1` no longer beats `Lt 35, 1890, par. 11`), publisher's appendix notes, Millerite writers and periodicals, and A. T. Jones after 1905 / J. M. Stephenson after 1854. Tested on a file of deliberately bad quotes (all five caught, the good one passed); all 50 Genesis chapter files pass.
 - **2026-12-22**: At the owner's request: on the chapter page each count ("7 Ellen G. White quotes", "3 pioneer quotes") is its own link that opens the verse page on that tab; the last tab used is no longer remembered; the previous/next-verse links keep the reader's tab. Owner checked it in the local preview. `npm test` passed.
+- **2026-12-22**: Owner merged PR #8, then approved the Genesis 2–50 previews and asked for them in one pull request (`chapter/genesis-02-50`). The 49 chapters moved from `private/drafts/` to `data/commentary/genesis/` (`lastVerified` 2026-12-22); a copy of the drafts is in `private/archive/drafts-2026-12-22-genesis-approved/`. AGENTS.md now allows several chapters in one pull request when the owner asks.
 
 ## In progress
 
-- Genesis 2–50 drafts (`private/drafts/`, 1,788 entries) waiting for the owner's local preview; each approved chapter then gets a pull request.
+- Exodus onward: pilot with Claude Sonnet 5.6 (medium effort) as the chapter-drafting helper, at the owner's request; if it does well, several Sonnet helpers work on different books at once (one writer per book folder).
 
 ## Known issues
 
@@ -38,9 +39,8 @@ Last updated: 2026-12-22
 
 ## Next steps
 
-1. Owner previews Genesis 2–50 (`npm run dev`); approved chapters go to `data/commentary/` in pull requests.
+1. More books, through [CONTENT-WORKFLOW.md](CONTENT-WORKFLOW.md) (owner: commentary before going live).
 2. Cloudflare Pages and the two domains; then security test 15.
-3. Exodus, through [CONTENT-WORKFLOW.md](CONTENT-WORKFLOW.md).
 
 ## Decisions log
 
@@ -69,6 +69,7 @@ Last updated: 2026-12-22
 | 2026-12-22 | Verse-page tab: opens the tab tapped on the chapter page (or the first with quotations); previous/next verse keep the current tab; no remembered tab between visits |
 | 2026-12-15 | Pioneers = Seventh-day Adventist pioneers (no Millerites, no non-Adventist Sabbath-keepers); authors who left: only what they wrote while in the church; no EGW pamphlets printed after 1915; publisher's appendix notes are not EGW |
 | 2026-12-22 | Children's columns allowed; unsigned periodical pieces credited only to the editor left out, except *Present Truth* (E. J. Waggoner); signed pieces and named speakers credited to the writer; Conradi 1909 and Lanphear 1864 kept, D. P. Hall left out; differing pioneer readings kept verbatim; no exceptions for the four flawed-printing cases |
+| 2026-12-22 | Genesis 2–50 approved; one pull request for all 49 chapters. Commentary for more books comes before going live |
 | 2026-12-11 | Input folder `source/` (as on Nature's Lesson Book); every KJV chapter gets a page, verse pages only for chapters with commentary |
 
 ## Open questions
