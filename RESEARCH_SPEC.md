@@ -2,7 +2,7 @@
 
 This specification governs all research, curation, formatting, and automated verification for **Seventh Day Bible Commentary** (`seventhdaybiblecommentary.com`). Every chapter JSON file in `data/commentary/` must conform to this specification and pass `python scripts/verify_commentary.py` with zero errors before build.
 
-> **Revised 2026-12-11 (owner):** the S.D.A. Bible Commentary EGW volumes (`1BC`–`7ABC`), the daily devotionals, Letters and Manuscripts (`Lt`/`Ms`) and Manuscript Releases (`MR`) are now **allowed**. A new **no-duplicate rule** (§3) shows each passage once, from its original source. `scripts/verify_commentary.py` still enforces the old exclusions and has no duplicate check yet; it must be updated to match this file.
+> **Revised 2026-12-11 (owner):** the S.D.A. Bible Commentary EGW volumes (`1BC`–`7ABC`), the daily devotionals, Letters and Manuscripts (`Lt`/`Ms`) and Manuscript Releases (`MR`) are now **allowed**. A new **no-duplicate rule** (§3) shows each passage once, from its original source. `scripts/verify_commentary.py` enforces this file (duplicate check added 2026-12-11; the author and pamphlet rules of 2026-12-15 added 2026-12-22).
 
 ---
 
@@ -40,6 +40,10 @@ Audit of `library.db` (`collection = "egw"`: 119 Books, 77 Periodicals, 168 Pamp
 |---|---|---|
 | **Condensed Conflict Adaptations** | `EP`, `HF`, `HLv`, `SS`, `TT` | 1982–1984 condensed adaptations of the Conflict of the Ages series; always quote the full original works (`PP`, `PK`, `DA`, `AA`, `GC`) |
 | **Abridged Testimony Selections** | `1TT`, `2TT`, `3TT` | Selections from *Testimonies for the Church*; always quote `1T`–`9T` directly |
+
+### Also excluded (owner decisions 2026-12-15; machine-rejected)
+- **EGW pamphlets printed after 1915** (`section == "Pamphlets"`, `works.year > 1915`, e.g. `PH144`, 1931): posthumous; quote the original instead. They also count as compilations under §3.
+- **Publisher's appendix notes**: paragraphs under an "Appendix" heading in a book first printed by 1915 (e.g. the Notes at the end of `PP`, `GC`, `GC88`, `4SP`). They are not Ellen G. White's text. (Appendixes in posthumous compilations such as `2SM` are her text and are judged as compilations.)
 
 ---
 
@@ -97,14 +101,18 @@ Only the owner may set this rule aside for a single entry, for example when the 
   - Exclude `section == "BIBLIOGRAPHY"`.
   - Exclude hidden authors and their periodical author codes: **A. G. Daniells (`AGD`)**, **W. W. Prescott (`WWP`)**, and **P. T. Magan (`PTM`)**.
 - Also exclude non-commentary administrative/historical reference entries inside `MISCELLANEOUS TITLES` (`MBC`, `APBP`, `MMM`, `SUS`, `FB`).
-- Exclude A. T. Jones's 1908 articles in *The Medical Missionary* (`MEDM`), written after his break with church leadership (owner decision 2026-12-14). His earlier writings stay allowed. Not yet enforced by `verify_commentary.py`.
+- **Seventh-day Adventist pioneers only** (owner decision 2026-12-15). No Millerite writers or periodicals (machine-rejected: Miller, Litch, Fitch, H. D. Ward, Hale, Whiting, Snow, Bliss, Storrs; `HST`, `TRMC`, `ADMI`, `JUBST`) and no non-Adventist Sabbath-keepers (e.g. James A. Begg).
+- **Authors who later left the church:** only what they wrote while still in it (owner decisions 2026-12-14/15): A. T. Jones to 1905 (nothing from 1906 on, so no 1908 `MEDM`), J. M. Stephenson 1854 (both machine-checked from the author code in the reference), J. H. Kellogg 1901, L. R. Conradi 1909 (he left in 1932; owner 2026-12-22). D. P. Hall is left out (owner 2026-12-22).
+- **Who wrote a periodical piece** (owner decisions 2026-12-22): the library often codes a whole volume under its editor (`JWe`, `UrSe`, `WASe`, `N/A`). An article with a printed signature or byline is credited to the signer (e.g. Joseph Clarke, R. F. Cottrell, M. E. Cornell, E. Lanphear); a General Conference report is credited to the named speaker (e.g. R. A. Underwood, David Paulson). **Unsigned pieces credited only to the editor are left out**, except *Present Truth* (`PTUK`), whose unsigned pieces stay credited to E. J. Waggoner as its editor. Record the attribution in the chapter's research record.
+- **Children's columns** (e.g. *Present Truth* "For Little Ones") are allowed when they really expound the verse (owner 2026-12-22).
 
 ### Pioneer Research Protocol (Per Chapter / Per Verse)
 1. **19th-Century Citation Variants:** Search across common 19th-century citation formats (e.g., `"Gen. 1:1"`, `"Gen 1:1"`, `"Genesis 1:1"`, `"Gen. i. 1"`, `"Genesis i"`).
 2. **Distinctive KJV Key-Phrase Searches:** Search memorable KJV phrases from the verse (e.g., `"without form, and void"`, `"Let us make man in our image"`, `"firmament in the midst"`).
 3. **Substantive Exposition Filter:** Reject mere proof-text lists, passing mentions, or bare Bible quotations where the pioneer does not actually expound or illuminate the verse.
 4. **Deduplicate Reprints:** Pioneers frequently reprinted articles between *Review and Herald*, *Signs of the Times*, and books (e.g., Andrews's *History of the Sabbath*, Uriah Smith's *Daniel and the Revelation*, J. H. Waggoner's *Creation and Redemption*). Select the clearest, best-preserved primary printing and avoid redundant duplicates of the same argument. A clean later edition may be preferred over an earlier printing with misprints (e.g. Uriah Smith's 1897 *Here and Hereafter* over the 1884 *Man's Nature and Destiny*; owner decision 2026-12-14).
-5. **Ordering:** Order pioneer quotes within a verse chronologically (oldest first) or by thematic/book coherence when a single author expounds a passage across consecutive paragraphs, displaying the author's full name, year, and exact printed reference.
+5. **Differing readings stay:** when a pioneer reads a verse differently from Ellen G. White or from another pioneer (e.g. following the Revised Version margin, or giving another age for Isaac), keep it in the author's own words, without harmonising (owner 2026-12-22). Printing slips in the sources are kept exactly as printed.
+6. **Ordering:** Order pioneer quotes within a verse chronologically (oldest first) or by thematic/book coherence when a single author expounds a passage across consecutive paragraphs, displaying the author's full name, year, and exact printed reference.
 
 ---
 
@@ -172,3 +180,5 @@ The verifier connects read-only to `E:\02_SHARED\tools\egw-ai-app\data\library.d
 6. Any EGW entries sharing the same `(verseStart, verseEnd)` violate the priority ordering (`PP`, `PK`, `DA`, `MB`, `COL`, `AA`, `GC`, `SC`, then other published books, then periodicals/pamphlets, then Letters and Manuscripts and Manuscript Releases).
 7. Any verse number is out of range for the KJV chapter, or duplicate entry IDs exist.
 8. **Duplicates:** the same paragraph is used twice in a chapter, or a quoted EGW paragraph's text (compared after normalising case, whitespace and punctuation) also exists in another allowed source that the no-duplicate rule in §3 prefers. The error names the preferred reference to use instead. An owner-approved `duplicateException` (§3) covers only the references it names.
+9. Any EGW entry comes from a pamphlet printed after 1915, or from a publisher's appendix note (§2).
+10. Any Pioneer entry comes from a Millerite writer or periodical, or from an author who later left the church, dated after the last year allowed (§4).

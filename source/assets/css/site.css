@@ -320,7 +320,14 @@ html:not(.js) .picker { display: none; }
 .verse--has { padding: 0; }
 .verse-num { flex: none; width: 1.9em; padding-top: 0.2em; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 650; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 .verse-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.verse-link { display: flex; gap: 12px; flex: 1; padding: 12px 8px 12px 0; color: var(--ink); text-decoration: none; border-radius: 8px; }
+.verse-link { position: relative; display: flex; gap: 12px; flex: 1; padding: 12px 8px 12px 0; color: var(--ink); text-decoration: none; border-radius: 8px; }
+/* The main link covers the whole row; the count links sit above it. */
+.verse-main { color: inherit; text-decoration: none; }
+.verse-main::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+.verse-main:focus-visible { outline: none; }
+.verse-main:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
+a.count { position: relative; z-index: 1; text-decoration: none; padding: 4px 10px; }
+a.count:hover { box-shadow: inset 0 0 0 1px currentColor; }
 .verse-link:hover { background: var(--hover); }
 .verse-link:hover .verse-chevron { color: var(--ink); }
 .verse-chevron { align-self: center; color: var(--rule-strong); }
