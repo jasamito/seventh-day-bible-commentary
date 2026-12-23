@@ -29,18 +29,20 @@ eleventyComputed:
     {%- for v in ch.verses %}
     <li id="v{{ v.v }}" class="verse{% if v.egw or v.pioneer %} verse--has{% endif %}">
       {%- if ch.hasCommentary %}
-      <a class="verse-link" href="{{ ch.url }}{{ v.v }}/">
+      {#- The whole row opens the verse page (the main link is stretched over it); each count
+          is its own link that opens the verse page on that tab (#egw / #pioneer). #}
+      <div class="verse-link">
         <span class="verse-num">{{ v.v }}</span>
         <span class="verse-body">
-          <span class="verse-text">{{ v.t | kjv | safe }}</span>
+          <a class="verse-text verse-main" href="{{ ch.url }}{{ v.v }}/">{{ v.t | kjv | safe }}</a>
           <span class="verse-counts" data-pagefind-ignore>
-            {%- if v.egw %}<span class="count count--egw">{{ v.egw | plural("Ellen G. White quote", "Ellen G. White quotes") }}</span>{% endif %}
-            {%- if v.pioneer %}<span class="count count--pioneer">{{ v.pioneer | plural("pioneer quote", "pioneer quotes") }}</span>{% endif %}
+            {%- if v.egw %}<a class="count count--egw" href="{{ ch.url }}{{ v.v }}/#egw">{{ v.egw | plural("Ellen G. White quote", "Ellen G. White quotes") }}</a>{% endif %}
+            {%- if v.pioneer %}<a class="count count--pioneer" href="{{ ch.url }}{{ v.v }}/#pioneer">{{ v.pioneer | plural("pioneer quote", "pioneer quotes") }}</a>{% endif %}
             {%- if not v.egw and not v.pioneer %}<span class="count">No quotes yet</span>{% endif %}
           </span>
         </span>
         {{ icon("right", "verse-chevron") }}
-      </a>
+      </div>
       {%- else %}
       <span class="verse-num">{{ v.v }}</span>
       <span class="verse-body"><span class="verse-text">{{ v.t | kjv | safe }}</span></span>

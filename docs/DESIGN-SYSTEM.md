@@ -43,6 +43,6 @@ Starts from the device setting; the sun/moon button switches it and the choice i
   - Without JavaScript only the search box shows (`theme.js` adds a `js` class to `<html>` before paint, which reveals the picker).
 - **Book list**: Old Testament, then New Testament, both always shown (no tabs, so no book is hidden), in Bible order, two columns on phones and three on wider screens; a blue-and-gold dot marks books with commentary.
 - **Chapter grid**: chapters with commentary are filled navy.
-- **Verse list** (chapter page): each verse with commentary is a tappable row with counts per voice.
-- **Verse page**: the verse in a card with a navy rule, previous/next buttons, then **tabs: Ellen G. White | Pioneers** (sticky under the header, counts in each tab, the last choice remembered). Without JavaScript both lists show, one after the other.
+- **Verse list** (chapter page): each verse with commentary is a tappable row with counts per voice. Each count is its own link that opens the verse page on that tab (`#egw` / `#pioneer`).
+- **Verse page**: the verse in a card with a navy rule, previous/next buttons, then **tabs: Ellen G. White | Pioneers** (sticky under the header, counts in each tab). The tab named in the address opens (`#egw` / `#pioneer`), otherwise the first tab with quotations; the previous/next-verse links carry the reader's tab, and nothing is stored between visits. Without JavaScript both lists show, one after the other.
 - **Quote card**: left border in the voice colour; "On Genesis 1:26–27" label for verse ranges; the quotation; then author (pioneers), work and year, source title, reference, and a Copy button (copies text plus author and reference).

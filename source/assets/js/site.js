@@ -21,14 +21,22 @@ const store = {
   label();
 })();
 
-// ---------- Tabs (testaments, voices). Without JS all panels show, one after another. ----------
+// ---------- Tabs (Ellen G. White / Pioneers). Without JS all panels show, one after another. ----------
+// Which tab opens: the one named in the address (#egw or #pioneer, from the counts on the
+// chapter page or carried by the previous/next-verse links), otherwise the first tab that has
+// quotations. If the named tab has no quotations on this verse, the other tab shows, but the
+// choice is still carried to the next verse. Nothing is stored between visits (owner, 2026-12-22).
 document.querySelectorAll("[data-tabs]").forEach((wrap) => {
-  const name = wrap.dataset.tabs;
   const list = wrap.querySelector('[role="tablist"]');
   const tabs = [...wrap.querySelectorAll('[role="tab"]')];
   const panels = [...wrap.querySelectorAll('[role="tabpanel"]')];
   if (!list || !tabs.length) return;
-  const select = (key, { focus = false, remember = false } = {}) => {
+  const keys = tabs.map((t) => t.dataset.tab);
+  const hasQuotes = (key) => Number(tabs.find((t) => t.dataset.tab === key)?.querySelector(".tab-count")?.textContent) > 0;
+  // Previous / next verse links keep the reader's tab. "Back to chapter" has no rel, so it is left alone.
+  const stepLinks = [...document.querySelectorAll('.verse-page a[rel="prev"], .verse-page a[rel="next"]')];
+  const carry = (key) => stepLinks.forEach((a) => { a.hash = key; });
+  const select = (key, { focus = false } = {}) => {
     tabs.forEach((t) => {
       const on = t.dataset.tab === key;
       t.setAttribute("aria-selected", String(on));
@@ -36,21 +44,26 @@ document.querySelectorAll("[data-tabs]").forEach((wrap) => {
       if (on && focus) t.focus();
     });
     panels.forEach((p) => { p.hidden = p.dataset.panel !== key; p.tabIndex = 0; });
-    if (remember) store.set(`tab:${name}`, key);
   };
-  const keys = tabs.map((t) => t.dataset.tab);
+  // A tab the reader picks on this page: show it, carry it, and put it in the address (no history entry).
+  const choose = (key, opts) => {
+    select(key, opts);
+    carry(key);
+    try { history.replaceState(null, "", `#${key}`); } catch { /* address unchanged: links still carry it */ }
+  };
   const fromHash = keys.find((k) => location.hash === `#${k}`);
-  const saved = store.get(`tab:${name}`);
-  select(fromHash || (keys.includes(saved) ? saved : keys[0]));
+  const firstWithQuotes = keys.find(hasQuotes);
+  select(fromHash && hasQuotes(fromHash) ? fromHash : (firstWithQuotes || fromHash || keys[0]));
+  if (fromHash) carry(fromHash);
   list.hidden = false;
   wrap.classList.add("is-enhanced");
   tabs.forEach((t, i) => {
-    t.addEventListener("click", () => select(t.dataset.tab, { remember: true }));
+    t.addEventListener("click", () => choose(t.dataset.tab));
     t.addEventListener("keydown", (e) => {
       const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (step) { e.preventDefault(); select(keys[(i + step + keys.length) % keys.length], { focus: true, remember: true }); }
-      if (e.key === "Home") { e.preventDefault(); select(keys[0], { focus: true, remember: true }); }
-      if (e.key === "End") { e.preventDefault(); select(keys[keys.length - 1], { focus: true, remember: true }); }
+      if (step) { e.preventDefault(); choose(keys[(i + step + keys.length) % keys.length], { focus: true }); }
+      if (e.key === "Home") { e.preventDefault(); choose(keys[0], { focus: true }); }
+      if (e.key === "End") { e.preventDefault(); choose(keys[keys.length - 1], { focus: true }); }
     });
   });
 });

@@ -15,8 +15,14 @@ It fails (exit 1) if ANY check fails:
   3. No EGW quote from Miscellaneous Collections, Biography, a bio/reference/history
      collection, or a condensed edition (EP, HF, HLv, SS, TT, 1TT-3TT).
      (1BC-7ABC, Devotionals, Letters and Manuscripts and Manuscript Releases are allowed.)
+  3a. No EGW pamphlet printed after her death (works.year > 1915, e.g. PH144, 1931), and
+     no publisher's appendix note (a heading segment "Appendix" in a book first printed
+     by 1915, e.g. the Notes at the end of PP, GC, GC88, 4SP). Owner decision 2026-12-15.
   4. No pioneer quote from hidden works or authors in preferences.json, or from the
      non-commentary administrative lists.
+  4a. Pioneers are Seventh-day Adventist pioneers (owner decisions 2026-12-15): no
+     Millerite writers or periodicals, and from authors who later left the church only
+     what they wrote while still in it (A. T. Jones to 1905, J. M. Stephenson to 1854).
   5. EGW entries on the same verse/range follow the priority order: PP, PK, DA, MB,
      COL, AA, GC, SC, then other books, then periodicals and pamphlets, then Letters
      and Manuscripts with Manuscript Releases.
@@ -49,6 +55,18 @@ ALLOWED_EGW_SECTIONS = {"Books", "Periodicals", "Pamphlets", "Devotionals", "Man
 ALLOWED_EGW_COLLECTIONS = {"egw", "letters"}
 EXCLUDED_PIONEER_MISC_CODES = {"MBC", "APBP", "MMM", "SUS", "FB"}
 BC_CODES = {"1BC", "2BC", "3BC", "4BC", "5BC", "6BC", "7BC", "7ABC"}
+EGW_DEATH_YEAR = 1915
+
+# ---------- Pioneer authors (RESEARCH_SPEC.md section 4; owner decisions 2026-12-15) ----------
+# Millerite writers (works.author) and Millerite periodicals (work code): not SDA pioneers.
+MILLERITE_AUTHORS = {
+    "Miller, William", "Litch, Josiah", "Fitch, Charles", "Ward, Henry Dana", "Hale, Apollos",
+    "Whiting, Nathaniel N.", "Snow, Samuel Sheffield", "Bliss, Sylvester", "Storrs, George",
+}
+MILLERITE_PERIODICAL_CODES = {"HST", "TRMC", "ADMI", "JUBST"}
+# Authors who later left the church: last year quoted (author code as printed in the reference).
+LAST_YEAR_IN_CHURCH = {"ATJ": 1905, "JMS": 1854}
+REF_AUTHOR_YEAR_RE = re.compile(r"^(?:[A-Z][a-z]+ \d{1,2}, )?(\d{4}) ([A-Za-z]+), ")
 
 # ---------- Priority (RESEARCH_SPEC.md section 3) ----------
 EGW_FLAGSHIP_ORDER = ["PP", "PK", "DA", "MB", "COL", "AA", "GC", "SC"]
@@ -86,7 +104,16 @@ def is_compilation(collection: str, section: str, code: str, work_year: str | No
         return False
     if section in ("Devotionals", "Manuscript Releases") or code in BC_CODES:
         return True
-    return section == "Books" and code != "PK" and first_year(work_year) > 1915
+    if section == "Pamphlets":
+        return first_year(work_year) > EGW_DEATH_YEAR
+    return section == "Books" and code != "PK" and first_year(work_year) > EGW_DEATH_YEAR
+
+
+def is_publisher_appendix(row: sqlite3.Row) -> bool:
+    """A publisher's appendix note in a lifetime book (not Ellen G. White's text)."""
+    parts = [p.strip() for p in re.split(r"\s*[›>]\s*", row["heading"] or "")]
+    return (row["section"] == "Books" and first_year(row["work_year"]) <= EGW_DEATH_YEAR
+            and any(p.lower().startswith("appendix") for p in parts))
 
 
 def precedence(row: sqlite3.Row) -> tuple:
@@ -317,6 +344,10 @@ def verify_file(path: Path, conn: sqlite3.Connection, hidden_work_ids: set[int],
                     errors.append(f"{p_prefix}: EGW section '{sec}' is excluded (allowed: {sorted(ALLOWED_EGW_SECTIONS)} and Letters and Manuscripts)")
                 if wcode in EXCLUDED_ADAPTATION_CODES or matched["code"] in EXCLUDED_ADAPTATION_CODES:
                     errors.append(f"{p_prefix}: EGW work code '{wcode}' is excluded (condensed edition)")
+                if col == "egw" and sec == "Pamphlets" and first_year(matched["work_year"]) > EGW_DEATH_YEAR:
+                    errors.append(f"{p_prefix}: EGW pamphlet '{wcode}' was printed in {matched['work_year']}, after 1915; quote the original instead")
+                if col == "egw" and is_publisher_appendix(matched):
+                    errors.append(f"{p_prefix}: publisher's appendix note ({matched['heading']!r}), not Ellen G. White's text")
                 if check_duplicates and allowed_egw_row(matched):
                     preferred = find_preferred_copies(conn, matched, p_text)
                     if any(b["ref"] in excepted_refs for b in preferred):
@@ -339,6 +370,11 @@ def verify_file(path: Path, conn: sqlite3.Connection, hidden_work_ids: set[int],
                         errors.append(f"{p_prefix}: Pioneer heading references hidden author '{hidden_name}': {matched['heading']!r}")
                 if wcode in EXCLUDED_PIONEER_MISC_CODES:
                     errors.append(f"{p_prefix}: Pioneer code '{wcode}' is excluded non-commentary material")
+                if (matched["work_author"] or "") in MILLERITE_AUTHORS or wcode in MILLERITE_PERIODICAL_CODES:
+                    errors.append(f"{p_prefix}: Millerite source ('{matched['work_author'] or wcode}'); pioneers are Seventh-day Adventist pioneers only")
+                m_ay = REF_AUTHOR_YEAR_RE.match(matched["ref"] or "")
+                if m_ay and m_ay.group(2) in LAST_YEAR_IN_CHURCH and int(m_ay.group(1)) > LAST_YEAR_IN_CHURCH[m_ay.group(2)]:
+                    errors.append(f"{p_prefix}: written in {m_ay.group(1)}, after {m_ay.group(2)} left the church (quote only to {LAST_YEAR_IN_CHURCH[m_ay.group(2)]})")
 
             if p_idx == 1 and source_title is not None and not heading_matches(source_title, matched["heading"]):
                 errors.append(f"{p_prefix}: sourceTitle {source_title!r} does not match library.db heading {matched['heading']!r}")
