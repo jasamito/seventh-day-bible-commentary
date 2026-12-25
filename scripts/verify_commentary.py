@@ -23,6 +23,9 @@ It fails (exit 1) if ANY check fails:
   4a. Pioneers are Seventh-day Adventist pioneers (owner decisions 2026-12-15): no
      Millerite writers or periodicals, and from authors who later left the church only
      what they wrote while still in it (A. T. Jones to 1905, J. M. Stephenson to 1854).
+     O. R. L. Crosier only his 1846 sanctuary article (owner decision 2026-12-24).
+  4b. Every pioneer entry has an author, or is marked "unsigned": true and comes from a
+     periodical (owner decision 2026-12-24). Never both.
   5. EGW entries on the same verse/range follow the priority order: PP, PK, DA, MB,
      COL, AA, GC, SC, then other books, then periodicals and pamphlets, then Letters
      and Manuscripts with Manuscript Releases.
@@ -30,6 +33,8 @@ It fails (exit 1) if ANY check fails:
   7. No duplicates: the same paragraph is used only once per chapter, and no EGW quote
      is a copy of a passage that the no-duplicate rule (RESEARCH_SPEC.md section 3)
      says must be quoted from another source instead.
+  8. A paragraph's "corrections" (our notes on misprints, shown in square brackets) name
+     words that stand exactly once in the quoted text. The quote itself stays verbatim.
 """
 from __future__ import annotations
 
@@ -64,9 +69,15 @@ MILLERITE_AUTHORS = {
     "Whiting, Nathaniel N.", "Snow, Samuel Sheffield", "Bliss, Sylvester", "Storrs, George",
 }
 MILLERITE_PERIODICAL_CODES = {"HST", "TRMC", "ADMI", "JUBST"}
-# Authors who later left the church: last year quoted (author code as printed in the reference).
-LAST_YEAR_IN_CHURCH = {"ATJ": 1905, "JMS": 1854}
+# Last year quoted, by author code as printed in the reference: A. T. Jones and J. M. Stephenson
+# later left the church; O. R. L. Crosier is allowed only for his 1846 sanctuary article.
+LAST_YEAR_ALLOWED = {"ATJ": 1905, "JMS": 1854, "ORLC": 1846}
+# Pieces signed by James and Ellen White together that the owner placed under James White (2026-12-24).
+JOINT_PIECES = {"RH March 24, 1868, Art. A, par. 7": "James White"}
 REF_AUTHOR_YEAR_RE = re.compile(r"^(?:[A-Z][a-z]+ \d{1,2}, )?(\d{4}) ([A-Za-z]+), ")
+
+# A periodical reference starts with its date ("January 28, 1889 EJW, SITI 58.1"); a book's starts with the year.
+PERIODICAL_REF_RE = re.compile(r"^[A-Z][a-z]+ (?:\d{1,2}, )?\d{4} ")
 
 # ---------- Priority (RESEARCH_SPEC.md section 3) ----------
 EGW_FLAGSHIP_ORDER = ["PP", "PK", "DA", "MB", "COL", "AA", "GC", "SC"]
@@ -153,6 +164,25 @@ def load_hidden_prefs(conn: sqlite3.Connection) -> tuple[set[int], set[str]]:
                 continue
             hidden_work_ids.add(w["id"])
     return hidden_work_ids, hidden_author_codes
+
+
+def correction_errors(para: dict) -> list[str]:
+    """Check a paragraph's optional "corrections": [{"printed": "...", "read": "..."}]."""
+    items = para.get("corrections")
+    if items is None:
+        return []
+    if not isinstance(items, list) or not items:
+        return ["'corrections' must be a non-empty list"]
+    problems = []
+    for item in items:
+        printed, read = (item.get("printed"), item.get("read")) if isinstance(item, dict) else (None, None)
+        if not all(isinstance(v, str) and v.strip() == v and v for v in (printed, read)) or printed == read:
+            problems.append("each correction needs two different texts, 'printed' and 'read'")
+        elif re.search(r"[\[\]]", read):
+            problems.append(f"correction {read!r}: leave out the square brackets, the site adds them")
+        elif para["text"].count(printed) != 1:
+            problems.append(f"correction: {printed!r} must stand exactly once in the quoted text (found {para['text'].count(printed)})")
+    return problems
 
 
 def heading_matches(source_title: str, db_heading: str | None) -> bool:
@@ -285,6 +315,13 @@ def verify_file(path: Path, conn: sqlite3.Connection, hidden_work_ids: set[int],
         v_start, v_end = entry.get("verseStart"), entry.get("verseEnd")
         if not isinstance(v_start, int) or not isinstance(v_end, int) or v_start < 1 or v_end < v_start or v_end > max_verse:
             errors.append(f"{prefix}: invalid verse range {v_start}-{v_end} (chapter has verses 1-{max_verse})")
+        author, unsigned = str(entry.get("author") or "").strip(), entry.get("unsigned", False)
+        if unsigned is not False and (unsigned is not True or voice != "pioneer"):
+            errors.append(f"{prefix}: 'unsigned' must be true, and only on a pioneer entry")
+        elif unsigned and author:
+            errors.append(f"{prefix}: 'unsigned' entry also has an author ({author!r}); keep one")
+        elif not unsigned and not author:
+            errors.append(f"{prefix}: missing 'author' (an unsigned periodical piece needs \"unsigned\": true)")
         paragraphs = entry.get("paragraphs")
         if not isinstance(paragraphs, list) or not paragraphs:
             errors.append(f"{prefix}: 'paragraphs' must be a non-empty list")
@@ -314,6 +351,7 @@ def verify_file(path: Path, conn: sqlite3.Connection, hidden_work_ids: set[int],
             if not p_ref or not isinstance(p_text, str) or not p_text.strip():
                 errors.append(f"{p_prefix}: missing 'ref' or 'text'")
                 continue
+            errors.extend(f"{p_prefix}: {msg}" for msg in correction_errors(para))
             rows = lookup_para_rows(conn, p_ref, entry_work_code)
             if not rows:
                 errors.append(f"{p_prefix}: reference not found in library.db")
@@ -358,7 +396,7 @@ def verify_file(path: Path, conn: sqlite3.Connection, hidden_work_ids: set[int],
                         why = "original source over a compilation" if b[0] < m[0] else "higher priority tier" if b[1] < m[1] else "earlier printing in the same tier"
                         errors.append(f"{p_prefix}: DUPLICATE: the same passage is in {better['ref']} ({better['work_title']}), which the no-duplicate rule prefers ({why}). Quote {better['ref']} instead.")
             else:
-                if col != "pioneer":
+                if col != "pioneer" and (p_ref not in JOINT_PIECES or JOINT_PIECES[p_ref] != entry.get("author")):
                     errors.append(f"{p_prefix}: Pioneer entry points to non-pioneer collection '{col}'")
                 if matched["work_id"] in hidden_work_ids:
                     errors.append(f"{p_prefix}: Pioneer work '{matched['work_title']}' ({wcode}, section={sec}) is HIDDEN in preferences.json")
@@ -373,8 +411,10 @@ def verify_file(path: Path, conn: sqlite3.Connection, hidden_work_ids: set[int],
                 if (matched["work_author"] or "") in MILLERITE_AUTHORS or wcode in MILLERITE_PERIODICAL_CODES:
                     errors.append(f"{p_prefix}: Millerite source ('{matched['work_author'] or wcode}'); pioneers are Seventh-day Adventist pioneers only")
                 m_ay = REF_AUTHOR_YEAR_RE.match(matched["ref"] or "")
-                if m_ay and m_ay.group(2) in LAST_YEAR_IN_CHURCH and int(m_ay.group(1)) > LAST_YEAR_IN_CHURCH[m_ay.group(2)]:
-                    errors.append(f"{p_prefix}: written in {m_ay.group(1)}, after {m_ay.group(2)} left the church (quote only to {LAST_YEAR_IN_CHURCH[m_ay.group(2)]})")
+                if m_ay and m_ay.group(2) in LAST_YEAR_ALLOWED and int(m_ay.group(1)) > LAST_YEAR_ALLOWED[m_ay.group(2)]:
+                    errors.append(f"{p_prefix}: written in {m_ay.group(1)}; {m_ay.group(2)} may be quoted only to {LAST_YEAR_ALLOWED[m_ay.group(2)]}")
+                if unsigned and not PERIODICAL_REF_RE.match(matched["ref"] or ""):
+                    errors.append(f"{p_prefix}: 'unsigned' is only for periodical pieces")
 
             if p_idx == 1 and source_title is not None and not heading_matches(source_title, matched["heading"]):
                 errors.append(f"{p_prefix}: sourceTitle {source_title!r} does not match library.db heading {matched['heading']!r}")
@@ -413,6 +453,7 @@ def main(argv: list[str]) -> int:
         return 0
 
     conn = sqlite3.connect(f"file:{DB_PATH.as_posix()}?mode=ro", uri=True)
+    conn.execute("PRAGMA mmap_size = 4000000000")  # read the 1.3 GB library through memory: phrase searches run about 7 times faster
     conn.row_factory = sqlite3.Row
     hidden_work_ids, hidden_author_codes = load_hidden_prefs(conn)
 

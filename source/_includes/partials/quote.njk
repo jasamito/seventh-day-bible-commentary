@@ -6,12 +6,12 @@
   {%- endif %}
   <blockquote class="quote-text">
     {%- for p in e.paragraphs %}
-    <p>{{ p.text | quoteText | safe }}</p>
+    <p>{{ p | quoteText | safe }}</p>
     {%- endfor %}
   </blockquote>
   <footer class="quote-foot">
     <p class="quote-cite">
-      {%- if e.voice == "pioneer" %}<span class="quote-author">{{ e.author }}</span>{% endif %}
+      {%- if e.voice == "pioneer" and e.author %}<span class="quote-author">{{ e.author }}</span>{% endif %}
       <cite class="quote-work">{{ e.workTitle }}{% if e.year %} ({{ e.year }}){% endif %}</cite>
       {%- if e.sourceTitle %}<span class="quote-source">{{ e.sourceTitle }}</span>{% endif %}
       <span class="quote-ref">{{ e.ref }}</span>

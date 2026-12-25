@@ -55,7 +55,10 @@ function validateChapter(data, src, book, verseCount, errors) {
     if (!Number.isInteger(e.verseStart) || !Number.isInteger(e.verseEnd) || e.verseStart < 1 || e.verseStart > e.verseEnd || e.verseEnd > verseCount)
       errors.push(`${at}: verse range ${e.verseStart}–${e.verseEnd} is not valid (${book.name} ${data.chapter} has ${verseCount} verses)`);
     if (!e.ref) errors.push(`${at}: missing "ref"`);
-    if (!e.author) errors.push(`${at}: missing "author"`);
+    if (!e.author && !(e.voice === "pioneer" && e.unsigned === true)) errors.push(`${at}: missing "author" (an unsigned periodical piece needs "unsigned": true)`);
+    for (const p of e.paragraphs || []) for (const c of p.corrections || []) {
+      if (!c.printed || !c.read || String(p.text).split(c.printed).length !== 2) errors.push(`${at}: correction "${c.printed}" must stand exactly once in ${p.ref}`);
+    }
     if (!Array.isArray(e.paragraphs) || e.paragraphs.length === 0 || e.paragraphs.some((p) => !p.ref || !p.text || !String(p.text).trim()))
       errors.push(`${at}: every quote needs at least one paragraph with "ref" and "text"`);
   }
