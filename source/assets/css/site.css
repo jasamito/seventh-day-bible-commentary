@@ -359,6 +359,8 @@ a.count:hover { box-shadow: inset 0 0 0 1px currentColor; }
 .quote--pioneer .quote-range { color: var(--pioneer-ink); background: var(--pioneer-soft); }
 .quote-text { margin: 0; font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.65; color: var(--ink); overflow-wrap: anywhere; }
 .quote-text p + p { margin-top: 0.8em; }
+/* Our note on a misprint, set apart from the quoted words and their own brackets */
+.correction { font-family: var(--font-sans); font-size: 0.8em; color: var(--muted); }
 .quote-foot { display: flex; align-items: flex-end; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); }
 .quote-cite { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 0.88rem; color: var(--muted); line-height: 1.4; }
 .quote-author { font-weight: 650; color: var(--pioneer-ink); }

@@ -21,7 +21,19 @@ function syncDrafts() {
 const escapeHtml = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 // Folio export footnote markers such as "[^1]1" are not part of the printed text.
-const stripMarkers = (s) => String(s ?? "").replace(/\s*\[\^\d+\]\d*/g, "");
+// Nor is a stray capital "PICTURE" (or "PICTURE AND TEXT"), which marks where a scan had an illustration.
+const stripMarkers = (s) => String(s ?? "").replace(/\s*\[\^\d+\]\d*/g, "").replace(/\s*\bPICTURE(?: AND TEXT)?\b/g, "").trim();
+// Our notes on misprints: "xii. 22 [should read xi. 22]". The quoted words are never changed;
+// `note` wraps the bracket (HTML on the page, plain text for the Copy button).
+function withCorrections(p, clean, note) {
+  let out = clean(stripMarkers(p.text));
+  for (const c of p.corrections || []) {
+    const printed = clean(c.printed);
+    if (out.split(printed).length !== 2) throw new Error(`${p.ref}: cannot place the correction for "${c.printed}"`);
+    out = out.replace(printed, () => `${printed} ${note(`[should read ${clean(c.read)}]`)}`);
+  }
+  return out;
+}
 
 export default function (eleventyConfig) {
   syncDrafts();
@@ -42,9 +54,9 @@ export default function (eleventyConfig) {
   // KJV supplied words, marked [like this] in the source, are shown in italics.
   eleventyConfig.addFilter("kjv", (t) => escapeHtml(t).replace(/\[([^\]]+)\]/g, '<em class="supplied">$1</em>'));
   eleventyConfig.addFilter("kjvPlain", (t) => String(t ?? "").replace(/[[\]]/g, ""));
-  eleventyConfig.addFilter("quoteText", (t) => escapeHtml(stripMarkers(t)));
+  eleventyConfig.addFilter("quoteText", (p) => withCorrections(p, escapeHtml, (n) => `<span class="correction">${n}</span>`));
   eleventyConfig.addFilter("copyText", (entry) =>
-    (entry.paragraphs || []).map((p) => stripMarkers(p.text)).join("\n\n") + `\n— ${entry.author}, ${entry.ref}`,
+    (entry.paragraphs || []).map((p) => withCorrections(p, String, (n) => n)).join("\n\n") + `\n— ${entry.author || entry.workTitle}, ${entry.ref}`,
   );
   eleventyConfig.addFilter("rangeLabel", (e, book, chapter) =>
     e.verseStart === e.verseEnd ? `${book} ${chapter}:${e.verseStart}` : `${book} ${chapter}:${e.verseStart}–${e.verseEnd}`,

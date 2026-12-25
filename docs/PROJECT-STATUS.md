@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-22
+Last updated: 2026-12-24
 
 ## Done
 
@@ -27,10 +27,13 @@ Last updated: 2026-12-22
 - **2026-12-22**: `verify_commentary.py` now also rejects EGW pamphlets printed after 1915 (and ranks them as compilations, so `PH144 7.1` no longer beats `Lt 35, 1890, par. 11`), publisher's appendix notes, Millerite writers and periodicals, and A. T. Jones after 1905 / J. M. Stephenson after 1854. Tested on a file of deliberately bad quotes (all five caught, the good one passed); all 50 Genesis chapter files pass.
 - **2026-12-22**: At the owner's request: on the chapter page each count ("7 Ellen G. White quotes", "3 pioneer quotes") is its own link that opens the verse page on that tab; the last tab used is no longer remembered; the previous/next-verse links keep the reader's tab. Owner checked it in the local preview. `npm test` passed.
 - **2026-12-22**: Owner merged PR #8, then approved the Genesis 2–50 previews and asked for them in one pull request (`chapter/genesis-02-50`). The 49 chapters moved from `private/drafts/` to `data/commentary/genesis/` (`lastVerified` 2026-12-22); a copy of the drafts is in `private/archive/drafts-2026-12-22-genesis-approved/`. AGENTS.md now allows several chapters in one pull request when the owner asks.
+- **2026-12-22**: Owner merged Genesis 2–50 (PR #9).
+- **2026-12-22 to 2026-12-24**: 481 more chapters drafted by helper agents, local only: all of Exodus–Deuteronomy, Joshua, Judges, Ruth, 1–2 Samuel, 1 Kings, Daniel, Matthew, John, Acts, Romans, Ephesians, Philippians, Hebrews, James and Revelation, and parts of six other books.
+- **2026-12-24**: Owner decisions on those drafts put into RESEARCH_SPEC.md, the site and the quote checker: unsigned periodical pieces without an author, labelled corrections for misprints, the stray scan mark "PICTURE" hidden, Crosier's 1846 article allowed.
 
 ## In progress
 
-- Exodus onward: pilot with Claude Sonnet 5.6 (medium effort) as the chapter-drafting helper, at the owner's request; if it does well, several Sonnet helpers work on different books at once (one writer per book folder).
+- Applying the owner's answers to the drafts and to Genesis; then the remaining chapters, in Bible order.
 
 ## Known issues
 
@@ -70,6 +73,13 @@ Last updated: 2026-12-22
 | 2026-12-15 | Pioneers = Seventh-day Adventist pioneers (no Millerites, no non-Adventist Sabbath-keepers); authors who left: only what they wrote while in the church; no EGW pamphlets printed after 1915; publisher's appendix notes are not EGW |
 | 2026-12-22 | Children's columns allowed; unsigned periodical pieces credited only to the editor left out, except *Present Truth* (E. J. Waggoner); signed pieces and named speakers credited to the writer; Conradi 1909 and Lanphear 1864 kept, D. P. Hall left out; differing pioneer readings kept verbatim; no exceptions for the four flawed-printing cases |
 | 2026-12-22 | Genesis 2–50 approved; one pull request for all 49 chapters. Commentary for more books comes before going live |
+| 2026-12-24 | Unsigned periodical pieces allowed, shown with the periodical and no author. "Studies in Galatians" (1899–1900) and two other unsigned *Review* pieces accepted as A. T. Jones's |
+| 2026-12-24 | Misprints: printed words kept, with a labelled correction in square brackets. Library copy repaired where only the scan is wrong |
+| 2026-12-24 | Ellen G. White's periodical quotations show the year the paper began, not the year of the article |
+| 2026-12-24 | One form per author name: John N. Loughborough, Joseph H. Waggoner, Roswell F. Cottrell, Ellet J. Waggoner |
+| 2026-12-24 | O. R. L. Crosier's 1846 sanctuary article allowed; passages where a pioneer quotes another writer allowed |
+| 2026-12-24 | `RH March 24, 1868, Art. A, par. 7`, signed by James and Ellen White together, is quoted under James White |
+| 2026-12-24 | Remaining books are drafted in Bible order |
 | 2026-12-11 | Input folder `source/` (as on Nature's Lesson Book); every KJV chapter gets a page, verse pages only for chapters with commentary |
 
 ## Open questions
