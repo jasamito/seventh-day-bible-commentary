@@ -3,7 +3,7 @@
   "bookSlug": "genesis",
   "chapter": 21,
   "status": "complete",
-  "lastVerified": "2026-12-22",
+  "lastVerified": "2026-12-24",
   "entries": [
     {
       "id": "gen-21-1-2-pioneer-1",
@@ -42,6 +42,28 @@
         {
           "ref": "September 4, 1902 EJW, PTUK 570.4",
           "text": "But Abraham was \"strong in faith, giving glory to God,\" believing that \"what He had promised, He was also to perform.\" And Sarah also \"judged Him faithful that had promised.\" So at last God rewarded their faith by giving them Isaac, the child of the promise."
+        }
+      ]
+    },
+    {
+      "id": "gen-21-1-3-pioneer-1",
+      "voice": "pioneer",
+      "verseStart": 1,
+      "verseEnd": 3,
+      "ref": "ARSH July 24, 1900, p. 472",
+      "workCode": "ARSH",
+      "workTitle": "The Advent Review and Sabbath Herald, Vol. 77",
+      "year": "1900",
+      "sourceTitle": "July 24, 1900 › \"Studies in Galatians. The Two Covenants. Gal. 4:21-24, 28\" Advent Review and Sabbath Herald 77, 30 , pp. 472, 473.",
+      "author": "Alonzo T. Jones",
+      "paragraphs": [
+        {
+          "ref": "July 24, 1900 ATJ, ARSH 472.2",
+          "text": "As Ishmael was born altogether of the flesh, without any promise of God, but from distrust and unbelief of the promise of God, so was the first covenant—the covenant from Sinai."
+        },
+        {
+          "ref": "July 24, 1900 ATJ, ARSH 472.3",
+          "text": "And as Isaac was born altogether of the promise of God, solely from dependence upon that promise, so is the new covenant—the everlasting covenant."
         }
       ]
     },

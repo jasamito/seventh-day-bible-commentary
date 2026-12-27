@@ -3,7 +3,7 @@
   "bookSlug": "genesis",
   "chapter": 14,
   "status": "complete",
-  "lastVerified": "2026-12-22",
+  "lastVerified": "2026-12-24",
   "entries": [
     {
       "id": "gen-14-1-4-pioneer-1",
@@ -154,6 +154,32 @@
       ]
     },
     {
+      "id": "gen-14-14-pioneer-2",
+      "voice": "pioneer",
+      "verseStart": 14,
+      "verseEnd": 14,
+      "ref": "SITI July 20, 1888, p. 440",
+      "workCode": "SITI",
+      "workTitle": "The Signs of the Times, Vol. 14",
+      "year": "1888",
+      "sourceTitle": "July 20, 1888 › \"Questions and Answers\" The Signs of the Times 14, 28 , p. 440.",
+      "unsigned": true,
+      "paragraphs": [
+        {
+          "ref": "July 20, 1888 ATJ, SITI 440.4",
+          "text": "The first of these passages tells how Abram, when he heard that Lot had been carried captive, armed his trained servants and \"pursued them unto Dan.\" The second tells how the children of Dan, the son of Jacob, burnt the city of Laish, and built a new city in its place, and \"called the name of the city Dan, after the name of Dan their father, who was born unto Israel; howbeit the name of the city was Laish at the first.\" These two passages are of exceeding great comfort to scoffers at the Bible. \"Behold,\" say they (but they are but vain words), \"the books says Abram pursued them unto Dan, when the book itself shows that there was no such place as Dan for more than five hundred years afterward.\" But this is saying too much. For although there was no such city as Dan till more than five hundred years after Abram's expedition there was such a place as Dan at the time when Abram pursued the captors of Lot, and it is the truth that Abram pursued them unto Dan. Says Josephus:—"
+        },
+        {
+          "ref": "July 20, 1888 ATJ, SITI 440.5",
+          "text": "\"When Abram heard of their calamity he was at once afraid for Lot his kinsman, and pitied the Sodomites, his friends and neighbors; and thinking it proper to afford them assistance he did not delay it, but marched hastily, and the fifth night fell upon the Assyrians near Dan, for that is the name of the other spring of Jordan.\"—Antiquities, Book 1, chap. 10, paragraph 1."
+        },
+        {
+          "ref": "July 20, 1888 ATJ, SITI 440.6",
+          "text": "The river Jordan has its principal source in a big spring near Cesarea Philippi, at the foot of Anti-Lebanon. From unknown time that spring was called Dan, as Josephus says, and that is why the river that flows from it has always been called Jordan, literally Yar-Dan, that is, the river Dan. And it was to this place that Abram pursued the captors of Lot, and surprised them \"by night,\" in their camp there at the spring of Dan. This record about Abram and Lot has nothing to do with the city of Dan. It does not say Abram pursued them unto the city of Dan, but he \"pursued them unto Dan.\" Before infidels can make their objection good, they must prove that the Dan in Gen. 14:14 is the city of Dan, of Judges 18:29. But this they cannot do, for their own objection as formed in their own words shows that then there was no such city as Dan; while both authentic history and philology show that there was the such a place as Dan and that it is the source of the river Dan—Jordan."
+        }
+      ]
+    },
+    {
       "id": "gen-14-14-16-egw-1",
       "voice": "egw",
       "verseStart": 14,
@@ -233,7 +259,7 @@
       "ref": "Lt 190, 1905, par. 2",
       "workCode": "Lt190-1905",
       "workTitle": "Lt 190, 1905 — Brethren in Battle Creek — July 3, 1903 — St. Helena, California",
-      "year": "1903-07-03",
+      "year": "1905",
       "author": "Ellen G. White",
       "paragraphs": [
         {
@@ -388,7 +414,7 @@
       "ref": "Lt 158, 1896, par. 2",
       "workCode": "Lt158-1896",
       "workTitle": "Lt 158, 1896 — White, J. E.; White, Emma — October 1896 — Adelaide, South Australia, Australia",
-      "year": "1896-10",
+      "year": "1896",
       "author": "Ellen G. White",
       "paragraphs": [
         {
@@ -451,7 +477,7 @@
         },
         {
           "ref": "January 9, 1900 ATJ, ARSH 25.9",
-          "text": "In this connection there is another important element to be noticed, that is, that Abram now meets and recognizes \"Melchisedec,\" \"the priest of the most high God,\" and in him recognizes the Melchisedec priesthood. He received blessing from this priest of the Meschisedec priesthood; and yet further recognized this priesthood in that \"he gave him tithes of all.\""
+          "text": "In this connection there is another important element to be noticed, that is, that Abram now meets and recognizes \"Melchisedec,\" \"the priest of the most high God,\" and in him recognizes the Melchisedec priesthood. He received blessing from this priest of the Melchisedec priesthood; and yet further recognized this priesthood in that \"he gave him tithes of all.\""
         }
       ]
     },
@@ -685,7 +711,7 @@
       "ref": "Ms 19, 1886, par. 11",
       "workCode": "Ms19-1886",
       "workTitle": "Ms 19, 1886 — Sermon/Lessons From the Life of Abraham — March 13, 1886 — NP",
-      "year": "1886-03-13",
+      "year": "1886",
       "sourceTitle": "Lessons From the Life of Abraham",
       "author": "Ellen G. White",
       "paragraphs": [

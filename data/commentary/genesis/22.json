@@ -3,7 +3,7 @@
   "bookSlug": "genesis",
   "chapter": 22,
   "status": "complete",
-  "lastVerified": "2026-12-22",
+  "lastVerified": "2026-12-24",
   "entries": [
     {
       "id": "gen-22-1-egw-1",
@@ -31,7 +31,7 @@
       "ref": "Ms 27, 1894, par. 30",
       "workCode": "Ms27-1894",
       "workTitle": "Ms 27, 1894 — Dear Brethren in the Seventh-day Adventist Faith: — June 7, 1894 — Granville, New South Wales, Australia",
-      "year": "1894-06-07",
+      "year": "1894",
       "author": "Ellen G. White",
       "paragraphs": [
         {
@@ -234,7 +234,7 @@
       "ref": "Ms 19, 1886, par. 16",
       "workCode": "Ms19-1886",
       "workTitle": "Ms 19, 1886 — Sermon/Lessons From the Life of Abraham — March 13, 1886 — NP",
-      "year": "1886-03-13",
+      "year": "1886",
       "sourceTitle": "Lessons From the Life of Abraham",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1022,7 +1022,7 @@
       "workTitle": "The Great Second Advent Movement: Its Rise and Progress",
       "year": "1905",
       "sourceTitle": "CHAPTER II THE PLAN OF SALVATION UNFOLDED › Abraham to be Heir of the World",
-      "author": "John Norton Loughborough",
+      "author": "John N. Loughborough",
       "paragraphs": [
         {
           "ref": "1905 JNL, GSAM 42.3",
@@ -1358,7 +1358,7 @@
       "workTitle": "The Great Second Advent Movement: Its Rise and Progress",
       "year": "1905",
       "sourceTitle": "CHAPTER II THE PLAN OF SALVATION UNFOLDED › The Real Seed",
-      "author": "John Norton Loughborough",
+      "author": "John N. Loughborough",
       "paragraphs": [
         {
           "ref": "1905 JNL, GSAM 42.4",

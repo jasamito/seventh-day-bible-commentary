@@ -3,7 +3,7 @@
   "bookSlug": "genesis",
   "chapter": 3,
   "status": "complete",
-  "lastVerified": "2026-12-22",
+  "lastVerified": "2026-12-24",
   "entries": [
     {
       "id": "gen-3-1-egw-1",
@@ -391,7 +391,7 @@
       "ref": "RH June 4, 1901, par. 5",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1901",
+      "year": "1851",
       "sourceTitle": "Sin and Its Results",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -636,7 +636,7 @@
       "ref": "RH January 26, 1897, par. 13",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1897",
+      "year": "1851",
       "sourceTitle": "The Christian Warfare",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -952,7 +952,7 @@
       "ref": "RH April 29, 1875, par. 4",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1875",
+      "year": "1851",
       "sourceTitle": "Christ and the Law",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -970,7 +970,7 @@
       "ref": "RH March 12, 1901, par. 4",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1901",
+      "year": "1851",
       "sourceTitle": "Lessons from the Christ-Life",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1007,7 +1007,7 @@
       "workTitle": "An Examination of the Scripture Testimony Concerning Man's Present Condition and His Future Reward or Punishment",
       "year": "1855",
       "sourceTitle": "IS GOD A PERSON?",
-      "author": "John Norton Loughborough",
+      "author": "John N. Loughborough",
       "paragraphs": [
         {
           "ref": "1855 JNL, MPC 40.1",

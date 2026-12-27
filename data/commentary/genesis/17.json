@@ -3,7 +3,7 @@
   "bookSlug": "genesis",
   "chapter": 17,
   "status": "complete",
-  "lastVerified": "2026-12-22",
+  "lastVerified": "2026-12-24",
   "entries": [
     {
       "id": "gen-17-1-egw-1",
@@ -31,7 +31,7 @@
       "ref": "Ms 54, 1898, par. 8",
       "workCode": "Ms54-1898",
       "workTitle": "Ms 54, 1898 — Our School — May 2, 1898 — NP",
-      "year": "1898-05-02",
+      "year": "1898",
       "author": "Ellen G. White",
       "paragraphs": [
         {
@@ -84,7 +84,7 @@
       "ref": "Ms 91, 1899, par. 19",
       "workCode": "Ms91-1899",
       "workTitle": "Ms 91, 1899 — Words of Counsel Regarding the Management of the Work of God — June 19, 1899 — NP",
-      "year": "1899-06-19",
+      "year": "1899",
       "sourceTitle": "Lessons From Israel",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -623,6 +623,24 @@
         {
           "ref": "3SG 103.1",
           "text": "Again the promise is more definitely repeated to Abraham. “Sarah thy wife shall bear thee a son indeed, and thou shalt call his name Isaac, and I will establish my covenant with him for an everlasting covenant, and with his seed after him.” Angels are sent the second time to Abraham on their way to destroy Sodom, and they repeat the promise more distinctly that Sarah shall have a son."
+        }
+      ]
+    },
+    {
+      "id": "gen-17-18-19-pioneer-1",
+      "voice": "pioneer",
+      "verseStart": 18,
+      "verseEnd": 19,
+      "ref": "ARSH July 3, 1900, p. 425",
+      "workCode": "ARSH",
+      "workTitle": "The Advent Review and Sabbath Herald, Vol. 77",
+      "year": "1900",
+      "sourceTitle": "July 3, 1900 › \"Studies in Galatians. The Two Covenants. Gal. 4:21-31\" Advent Review and Sabbath Herald 77, 27 , pp. 425, 426.",
+      "author": "Alonzo T. Jones",
+      "paragraphs": [
+        {
+          "ref": "July 3, 1900 ATJ, ARSH 425.5",
+          "text": "Further, as we have seen, when, after Ishmael was born, Abram said to the Lord, \"O that Ishmael might live before thee!\" he was not heard; but Ishmael was plainly set aside, and Abram was told that Sarai his wife should bear him a son indeed, and that he should call his name Isaac; \"and I will establish my covenant with him for an everlasting covenant, and with his seed after him.\" Gen. 17:18, 19."
         }
       ]
     },

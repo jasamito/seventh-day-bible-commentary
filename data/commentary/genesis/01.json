@@ -3,7 +3,7 @@
   "bookSlug": "genesis",
   "chapter": 1,
   "status": "complete",
-  "lastVerified": "2026-12-13",
+  "lastVerified": "2026-12-24",
   "entries": [
     {
       "id": "gen-1-1-egw-1",
@@ -325,7 +325,7 @@
       "ref": "ST May 28, 1902, par. 5",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1902",
+      "year": "1874",
       "sourceTitle": "“The Will of God Concerning You”",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -423,7 +423,7 @@
       "ref": "ST Dec. 12, 1878, par. 7",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1878",
+      "year": "1874",
       "sourceTitle": "Reflections on a Colorado Sunset",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1009,7 +1009,7 @@
       "ref": "YI Aug. 10, 1899, par. 3",
       "workCode": "YI",
       "workTitle": "The Youth’s Instructor",
-      "year": "1899",
+      "year": "1852",
       "sourceTitle": "Marriages, Wise and Unwise",
       "author": "Ellen G. White",
       "paragraphs": [

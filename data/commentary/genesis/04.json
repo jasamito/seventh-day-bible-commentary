@@ -3,7 +3,7 @@
   "bookSlug": "genesis",
   "chapter": 4,
   "status": "complete",
-  "lastVerified": "2026-12-22",
+  "lastVerified": "2026-12-24",
   "entries": [
     {
       "id": "gen-4-1-pioneer-1",
@@ -15,7 +15,7 @@
       "workTitle": "The Great Second Advent Movement: Its Rise and Progress",
       "year": "1905",
       "sourceTitle": "Delay not Revealed at First",
-      "author": "John Norton Loughborough",
+      "author": "John N. Loughborough",
       "paragraphs": [
         {
           "ref": "1905 JNL, GSAM 39.2",
@@ -49,7 +49,7 @@
       "ref": "ST March 21, 1900, par. 3",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1900",
+      "year": "1874",
       "sourceTitle": "The True and the False",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -85,7 +85,7 @@
       "ref": "RH March 3, 1874, par. 5",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1874",
+      "year": "1851",
       "sourceTitle": "Redemption—No. 2",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -193,7 +193,7 @@
       "ref": "RH March 3, 1874, par. 1–2",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1874",
+      "year": "1851",
       "sourceTitle": "Redemption—No. 2",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -215,7 +215,7 @@
       "ref": "ST December 23, 1886, par. 5",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1886",
+      "year": "1874",
       "sourceTitle": "Cain and Abel Tested",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -317,7 +317,7 @@
       "ref": "RH March 3, 1874, par. 3",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1874",
+      "year": "1851",
       "sourceTitle": "Redemption—No. 2",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -335,7 +335,7 @@
       "ref": "ST March 14, 1878, par. 7",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1878",
+      "year": "1874",
       "sourceTitle": "The Law and the Gospel",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -353,7 +353,7 @@
       "ref": "RH November 24, 1896, par. 4",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1896",
+      "year": "1851",
       "sourceTitle": "The Right Use of God’s Gifts",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -615,7 +615,7 @@
       "ref": "ST December 16, 1886, par. 8",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1886",
+      "year": "1874",
       "sourceTitle": "Cain and Abel Tested",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -655,7 +655,7 @@
       "ref": "ST December 16, 1886, par. 9",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1886",
+      "year": "1874",
       "sourceTitle": "Cain and Abel Tested",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -839,7 +839,7 @@
       "ref": "RH March 3, 1874, par. 4",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1874",
+      "year": "1851",
       "sourceTitle": "Redemption—No. 2",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -857,7 +857,7 @@
       "ref": "ST December 16, 1886, par. 13",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1886",
+      "year": "1874",
       "sourceTitle": "Cain and Abel Tested",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -875,7 +875,7 @@
       "ref": "ST December 23, 1886, par. 11",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1886",
+      "year": "1874",
       "sourceTitle": "Cain and Abel Tested",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -936,7 +936,7 @@
       "ref": "ST December 16, 1886, par. 15",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1886",
+      "year": "1874",
       "sourceTitle": "Cain and Abel Tested",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1034,7 +1034,7 @@
       "ref": "ST January 20, 1881, par. 8",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1881",
+      "year": "1874",
       "sourceTitle": "The Cities of Refuge",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1052,7 +1052,7 @@
       "ref": "RH August 10, 1897, par. 9",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1897",
+      "year": "1851",
       "sourceTitle": "Did Christ Break the Sabbath?",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1089,7 +1089,7 @@
       "workTitle": "An Examination of the Scripture Testimony Concerning Man's Present Condition and His Future Reward or Punishment",
       "year": "1855",
       "sourceTitle": "THE STATE OF THE DEAD",
-      "author": "John Norton Loughborough",
+      "author": "John N. Loughborough",
       "paragraphs": [
         {
           "ref": "1855 JNL, MPC 59.2",
@@ -1231,7 +1231,7 @@
       "ref": "ST December 16, 1886, par. 17",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1886",
+      "year": "1874",
       "sourceTitle": "Cain and Abel Tested",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1435,7 +1435,7 @@
       "workTitle": "The Great Second Advent Movement: Its Rise and Progress",
       "year": "1905",
       "sourceTitle": "Is Seth the Seed?",
-      "author": "John Norton Loughborough",
+      "author": "John N. Loughborough",
       "paragraphs": [
         {
           "ref": "1905 JNL, GSAM 40.1",
