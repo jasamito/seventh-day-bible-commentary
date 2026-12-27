@@ -32,6 +32,7 @@ Last updated: 2026-12-27
 - **2026-12-24**: Owner decisions on those drafts put into RESEARCH_SPEC.md, the site and the quote checker: unsigned periodical pieces without an author, labelled corrections for misprints, the stray scan mark "PICTURE" hidden, Crosier's 1846 article allowed.
 - **2026-12-25**: Owner merged those rule, site and checker changes (PR #10).
 - **2026-12-27**: Owner approved the Genesis corrections (branch `fix/genesis-2026-12-24`, 39 chapters): 5 passages added (Gen 14:14; 15:9–17; 16:3–6; 17:18–19; 21:1–3), 31 scan errors corrected from the original pages, the year shown on 149 Ellen White entries, and one name form on 18 entries.
+- **2026-12-27**: More scan errors corrected in published Genesis (branch `fix/genesis-scan-errors-2026-12-27`): 128 places in 37 chapters, each read on the printed page of the original paper. No passages added or removed.
 
 ## In progress
 
