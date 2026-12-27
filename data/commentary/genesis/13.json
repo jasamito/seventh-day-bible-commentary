@@ -3,7 +3,7 @@
   "bookSlug": "genesis",
   "chapter": 13,
   "status": "complete",
-  "lastVerified": "2026-12-22",
+  "lastVerified": "2026-12-24",
   "entries": [
     {
       "id": "gen-13-1-4-pioneer-1",
@@ -101,7 +101,7 @@
       "ref": "Ms 50, 1893, par. 20–21",
       "workCode": "Ms50-1893",
       "workTitle": "Ms 50, 1893 — Temperance — September 1893 — NP",
-      "year": "1893-09",
+      "year": "1893",
       "author": "Ellen G. White",
       "paragraphs": [
         {
@@ -122,7 +122,7 @@
       "ref": "Lt 109, 1899, par. 24–26",
       "workCode": "Lt109-1899",
       "workTitle": "Lt 109, 1899 — Brethren and Sisters in Africa — August 8, 1899 — NP",
-      "year": "1899-08-08",
+      "year": "1899",
       "author": "Ellen G. White",
       "paragraphs": [
         {
@@ -205,7 +205,7 @@
       "ref": "Ms 19, 1886, par. 9–10",
       "workCode": "Ms19-1886",
       "workTitle": "Ms 19, 1886 — Sermon/Lessons From the Life of Abraham — March 13, 1886 — NP",
-      "year": "1886-03-13",
+      "year": "1886",
       "sourceTitle": "Lessons From the Life of Abraham",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -227,7 +227,7 @@
       "ref": "Ms 1, 1895, par. 49",
       "workCode": "Ms1-1895",
       "workTitle": "Ms 1, 1895 — Diary/The Australian Camp Meeting — January 14, 1895 — Ashfield, New South Wales, Australia",
-      "year": "1895-01-14",
+      "year": "1895",
       "author": "Ellen G. White",
       "paragraphs": [
         {
@@ -432,7 +432,7 @@
         },
         {
           "ref": "January 20, 1887 EJW, SITI 43.1",
-          "text": "And though Lot found the place beautiful, he found the people abominable; and his righteous soul was \"vexed with the filthy conversation of the wicked; for that righteous man dwelling among them, in seeing and hearing, vexed his righteous soul from day to day with their unlawful deeds.\" 2 Pet. 2:7, 8. But \"evil communications corrupt good manners.\" And although Lot is given by the word of God the title of \"just\" and \"righteous,\" yet his family was so far influenced by the \"evil communications\" of those wicked people, that his wife did not escape destruction, and is daughters, though they escaped, showed themselves more thoroughly familiar with the wicked ways of Sodom than with the righteous ways of their father. \"Lot's choice\" was a miserable choice. Worldly prosperity is no evidence of the fear of God, but rather tends to make the naturally corrupt heart still more corrupt. Let it be the aim of all to \"walk in the steps of that faith of our father Abraham, that we may all be partakers with him of the same promise in view of which he ever lived and walked."
+          "text": "And though Lot found the place beautiful, he found the people abominable; and his righteous soul was \"vexed with the filthy conversation of the wicked; for that righteous man dwelling among them, in seeing and hearing, vexed his righteous soul from day to day with their unlawful deeds.\" 2 Pet. 2:7, 8. But \"evil communications corrupt good manners.\" And although Lot is given by the word of God the title of \"just\" and \"righteous,\" yet his family was so far influenced by the \"evil communications\" of those wicked people, that his wife did not escape destruction, and his daughters, though they escaped, showed themselves more thoroughly familiar with the wicked ways of Sodom than with the righteous ways of their father. \"Lot's choice\" was a miserable choice. Worldly prosperity is no evidence of the fear of God, but rather tends to make the naturally corrupt heart still more corrupt. Let it be the aim of all to \"walk in the steps of that faith of our father Abraham, that we may all be partakers with him of the same promise in view of which he ever lived and walked."
         }
       ]
     },
@@ -588,7 +588,7 @@
       "ref": "Ms 19, 1886, par. 18–19",
       "workCode": "Ms19-1886",
       "workTitle": "Ms 19, 1886 — Sermon/Lessons From the Life of Abraham — March 13, 1886 — NP",
-      "year": "1886-03-13",
+      "year": "1886",
       "sourceTitle": "Lessons From the Life of Abraham",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -610,7 +610,7 @@
       "ref": "Ms 19a, 1886, par. 5",
       "workCode": "Ms19a-1886",
       "workTitle": "Ms 19a, 1886 — Sermon/Lessons From the Life of Abraham — March 27, 1886 — Basel, Switzerland",
-      "year": "1886-03-27",
+      "year": "1886",
       "sourceTitle": "Lessons From the Life of Abraham",
       "author": "Ellen G. White",
       "paragraphs": [

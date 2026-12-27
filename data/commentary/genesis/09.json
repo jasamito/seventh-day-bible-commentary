@@ -3,7 +3,7 @@
   "bookSlug": "genesis",
   "chapter": 9,
   "status": "complete",
-  "lastVerified": "2026-12-22",
+  "lastVerified": "2026-12-24",
   "entries": [
     {
       "id": "gen-9-1-egw-1",
@@ -157,7 +157,7 @@
       "ref": "Ms 38, 1898, par. 10",
       "workCode": "Ms38-1898",
       "workTitle": "Ms 38, 1898 — Lessons from Israel — March 11, 1898 — NP",
-      "year": "1898-03-11",
+      "year": "1898",
       "author": "Ellen G. White",
       "paragraphs": [
         {
@@ -174,7 +174,7 @@
       "ref": "Lt 48, 1902, par. 20",
       "workCode": "Lt48-1902",
       "workTitle": "Lt 48, 1902 — Franke, Brother and Sister [E. E.] — March 19, 1902 — St. Helena, California",
-      "year": "1902-03-19",
+      "year": "1902",
       "author": "Ellen G. White",
       "paragraphs": [
         {
@@ -307,7 +307,7 @@
       "ref": "ST July 15, 1880, Art. A, par. 10–11",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1880",
+      "year": "1874",
       "sourceTitle": "Sacrificial Offerings",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -329,7 +329,7 @@
       "ref": "Lt 102, 1896, par. 12",
       "workCode": "Lt102-1896",
       "workTitle": "Lt 102, 1896 — Tait, A. O. — March 1896 — Cooranbong, New South Wales, Australia",
-      "year": "1896-03",
+      "year": "1896",
       "author": "Ellen G. White",
       "paragraphs": [
         {
@@ -400,7 +400,7 @@
       "ref": "Ms 126, 1901, par. 44",
       "workCode": "Ms126-1901",
       "workTitle": "Ms 126, 1901 — The Giving of the Law — December 10, 1901 — NP",
-      "year": "1901-12-10",
+      "year": "1901",
       "sourceTitle": "The Giving of the Law.",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -437,7 +437,7 @@
       "workTitle": "An Examination of the Scripture Testimony Concerning Man's Present Condition and His Future Reward or Punishment",
       "year": "1855",
       "sourceTitle": "IS GOD A PERSON?",
-      "author": "John Norton Loughborough",
+      "author": "John N. Loughborough",
       "paragraphs": [
         {
           "ref": "1855 JNL, MPC 32.1",
@@ -555,7 +555,7 @@
       "ref": "RH February 26, 1880, par. 2–5",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1880",
+      "year": "1851",
       "sourceTitle": "God’s Bow in the Cloud",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -624,7 +624,7 @@
       "ref": "HM November 1, 1893, Art. B, par. 6",
       "workCode": "HM",
       "workTitle": "The Home Missionary",
-      "year": "1893",
+      "year": "1889",
       "sourceTitle": "Reading for Sabbath, December 30",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -678,7 +678,7 @@
       "ref": "RH February 24, 1885, par. 23",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1885",
+      "year": "1851",
       "sourceTitle": "Notes of Travel",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -696,7 +696,7 @@
       "ref": "GCB October 1, 1899, Art. B, par. 7",
       "workCode": "GCB",
       "workTitle": "The General Conference Bulletin",
-      "year": "1899",
+      "year": "1895",
       "sourceTitle": "Christ Our Example",
       "author": "Ellen G. White",
       "paragraphs": [

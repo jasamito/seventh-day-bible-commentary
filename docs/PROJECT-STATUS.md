@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-24
+Last updated: 2026-12-27
 
 ## Done
 
@@ -30,10 +30,12 @@ Last updated: 2026-12-24
 - **2026-12-22**: Owner merged Genesis 2–50 (PR #9).
 - **2026-12-22 to 2026-12-24**: 481 more chapters drafted by helper agents, local only: all of Exodus–Deuteronomy, Joshua, Judges, Ruth, 1–2 Samuel, 1 Kings, Daniel, Matthew, John, Acts, Romans, Ephesians, Philippians, Hebrews, James and Revelation, and parts of six other books.
 - **2026-12-24**: Owner decisions on those drafts put into RESEARCH_SPEC.md, the site and the quote checker: unsigned periodical pieces without an author, labelled corrections for misprints, the stray scan mark "PICTURE" hidden, Crosier's 1846 article allowed.
+- **2026-12-25**: Owner merged those rule, site and checker changes (PR #10).
+- **2026-12-27**: Owner approved the Genesis corrections (branch `fix/genesis-2026-12-24`, 39 chapters): 5 passages added (Gen 14:14; 15:9–17; 16:3–6; 17:18–19; 21:1–3), 31 scan errors corrected from the original pages, the year shown on 149 Ellen White entries, and one name form on 18 entries.
 
 ## In progress
 
-- Applying the owner's answers to the drafts and to Genesis; then the remaining chapters, in Bible order.
+- Drafting the remaining chapters, in Bible order (local only until the owner approves them).
 
 ## Known issues
 
@@ -80,6 +82,7 @@ Last updated: 2026-12-24
 | 2026-12-24 | O. R. L. Crosier's 1846 sanctuary article allowed; passages where a pioneer quotes another writer allowed |
 | 2026-12-24 | `RH March 24, 1868, Art. A, par. 7`, signed by James and Ellen White together, is quoted under James White |
 | 2026-12-24 | Remaining books are drafted in Bible order |
+| 2026-12-27 | Genesis corrections approved |
 | 2026-12-11 | Input folder `source/` (as on Nature's Lesson Book); every KJV chapter gets a page, verse pages only for chapters with commentary |
 
 ## Open questions

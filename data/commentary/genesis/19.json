@@ -3,7 +3,7 @@
   "bookSlug": "genesis",
   "chapter": 19,
   "status": "complete",
-  "lastVerified": "2026-12-22",
+  "lastVerified": "2026-12-24",
   "entries": [
     {
       "id": "gen-19-1-2-egw-1",
@@ -241,7 +241,7 @@
       "ref": "Ms 19a, 1886, par. 2",
       "workCode": "Ms19a-1886",
       "workTitle": "Ms 19a, 1886 — Sermon/Lessons From the Life of Abraham — March 27, 1886 — Basel, Switzerland",
-      "year": "1886-03-27",
+      "year": "1886",
       "sourceTitle": "Lessons From the Life of Abraham",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -584,7 +584,7 @@
       "ref": "Ms 19a, 1886, par. 3",
       "workCode": "Ms19a-1886",
       "workTitle": "Ms 19a, 1886 — Sermon/Lessons From the Life of Abraham — March 27, 1886 — Basel, Switzerland",
-      "year": "1886-03-27",
+      "year": "1886",
       "sourceTitle": "Lessons From the Life of Abraham",
       "author": "Ellen G. White",
       "paragraphs": [

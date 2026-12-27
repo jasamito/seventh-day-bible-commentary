@@ -3,7 +3,7 @@
   "bookSlug": "genesis",
   "chapter": 6,
   "status": "complete",
-  "lastVerified": "2026-12-22",
+  "lastVerified": "2026-12-24",
   "entries": [
     {
       "id": "gen-6-1-2-egw-1",
@@ -67,7 +67,7 @@
       "ref": "ST February 16, 1882, par. 9",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1882",
+      "year": "1874",
       "sourceTitle": "Among the Churches",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -85,7 +85,7 @@
       "ref": "RH September 25, 1888, par. 8",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1888",
+      "year": "1851",
       "sourceTitle": "Marrying and Giving in Marriage",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -233,7 +233,7 @@
       "ref": "ST February 16, 1882, par. 10",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1882",
+      "year": "1874",
       "sourceTitle": "Among the Churches",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -251,7 +251,7 @@
       "ref": "RH March 12, 1901, par. 6",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1901",
+      "year": "1851",
       "sourceTitle": "Lessons from the Christ-Life",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -269,7 +269,7 @@
       "ref": "RH April 23, 1901, Art. A, par. 10",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1901",
+      "year": "1851",
       "sourceTitle": "The Great Standard of Righteousness",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -479,7 +479,7 @@
       "ref": "ST February 1, 1899, par. 4",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1899",
+      "year": "1874",
       "sourceTitle": "Whole-hearted Service",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -664,7 +664,7 @@
       "ref": "RH December 27, 1898, par. 11",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1898",
+      "year": "1851",
       "sourceTitle": "Words of Warning—No. 3",
       "author": "Ellen G. White",
       "duplicateException": {
@@ -687,7 +687,7 @@
       "ref": "Ms 24, 1891, par. 43",
       "workCode": "Ms24-1891",
       "workTitle": "Ms 24, 1891 — Diary Extracts — 1890-1891 [Typed February 1903] — Battle Creek, Michigan",
-      "year": "1903",
+      "year": "1891",
       "sourceTitle": "Love of the Things That Are in the World.",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -813,7 +813,7 @@
       "ref": "ST February 27, 1879, par. 2",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1879",
+      "year": "1874",
       "sourceTitle": "Chapter 7—The Flood",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -831,7 +831,7 @@
       "ref": "RH April 23, 1901, Art. A, par. 9",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1901",
+      "year": "1851",
       "sourceTitle": "The Great Standard of Righteousness",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1045,7 +1045,7 @@
       "ref": "ST April 18, 1895, par. 3",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1895",
+      "year": "1874",
       "sourceTitle": "An Example of Saving Faith",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1063,7 +1063,7 @@
       "ref": "ST April 18, 1895, par. 6",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1895",
+      "year": "1874",
       "sourceTitle": "An Example of Saving Faith",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1081,7 +1081,7 @@
       "ref": "ST February 11, 1897, par. 7–8",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1897",
+      "year": "1874",
       "sourceTitle": "The Obedient and the Disobedient",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1291,7 +1291,7 @@
       "ref": "RH August 14, 1900, par. 9",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1900",
+      "year": "1851",
       "sourceTitle": "The Sin of Presumption",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1309,7 +1309,7 @@
       "ref": "RH October 25, 1906, par. 6",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1906",
+      "year": "1851",
       "sourceTitle": "Drunkenness and Crime",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1344,7 +1344,7 @@
       "ref": "Ms 24, 1891, par. 44",
       "workCode": "Ms24-1891",
       "workTitle": "Ms 24, 1891 — Diary Extracts — 1890-1891 [Typed February 1903] — Battle Creek, Michigan",
-      "year": "1903",
+      "year": "1891",
       "sourceTitle": "Love of the Things That Are in the World.",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1659,7 +1659,7 @@
       "ref": "ST January 3, 1878, par. 8",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1878",
+      "year": "1874",
       "sourceTitle": "Noah’s Time and Ours",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1677,7 +1677,7 @@
       "ref": "ST April 18, 1895, par. 8",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1895",
+      "year": "1874",
       "sourceTitle": "An Example of Saving Faith",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1749,7 +1749,7 @@
       "ref": "RH August 16, 1906, Art. A, par. 2",
       "workCode": "RH",
       "workTitle": "The Review and Herald",
-      "year": "1906",
+      "year": "1851",
       "author": "Ellen G. White",
       "paragraphs": [
         {
@@ -1856,7 +1856,7 @@
       "ref": "ST April 18, 1895, par. 7",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1895",
+      "year": "1874",
       "sourceTitle": "An Example of Saving Faith",
       "author": "Ellen G. White",
       "paragraphs": [
@@ -1874,7 +1874,7 @@
       "ref": "ST April 18, 1895, par. 9",
       "workCode": "ST",
       "workTitle": "The Signs of the Times",
-      "year": "1895",
+      "year": "1874",
       "sourceTitle": "An Example of Saving Faith",
       "author": "Ellen G. White",
       "paragraphs": [
